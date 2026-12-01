@@ -1,0 +1,222 @@
+{
+  "modelVersion": "v2-blend-p2-p3-scratch-gate",
+  "createdAt": "2026-11-22T16:47:57Z",
+  "dataset": {
+    "name": "AgroLeaf AI unified rice leaf dataset (build v2)",
+    "url": "https://www.kaggle.com/code/mdmasumakondha/agroleaf-unified-dataset-build",
+    "license": "CC BY 4.0 (RiceLeafDiseaseBD v3, RiceLeafBD, BD5) + CC0 1.0 (BanglaRiceLeaf)",
+    "images": {
+      "train": 8863,
+      "val": 1902,
+      "test": 1901
+    }
+  },
+  "test": {
+    "n": 3390,
+    "accuracy": 0.9050147492625369,
+    "macroF1": 0.8747276036131747,
+    "perClass": [
+      {
+        "classId": "healthy",
+        "precision": 0.8389610389610389,
+        "recall": 0.96996996996997,
+        "f1": 0.8997214484679666,
+        "support": 333
+      },
+      {
+        "classId": "blast",
+        "precision": 0.8794520547945206,
+        "recall": 0.8941504178272981,
+        "f1": 0.8867403314917127,
+        "support": 359
+      },
+      {
+        "classId": "brown_spot",
+        "precision": 0.7948717948717948,
+        "recall": 0.824468085106383,
+        "f1": 0.8093994778067884,
+        "support": 376
+      },
+      {
+        "classId": "leaf_smut",
+        "precision": 0.7777777777777778,
+        "recall": 0.7777777777777778,
+        "f1": 0.7777777777777778,
+        "support": 108
+      },
+      {
+        "classId": "tungro",
+        "precision": 0.8906976744186047,
+        "recall": 0.9341463414634147,
+        "f1": 0.911904761904762,
+        "support": 410
+      },
+      {
+        "classId": "sheath_blight",
+        "precision": 0.8394366197183099,
+        "recall": 0.946031746031746,
+        "f1": 0.8895522388059701,
+        "support": 315
+      },
+      {
+        "classId": "not_rice",
+        "precision": 0.9941046425939573,
+        "recall": 0.905977165883143,
+        "f1": 0.9479971890372453,
+        "support": 1489
+      }
+    ],
+    "confusionMatrix": [
+      [
+        323,
+        1,
+        5,
+        1,
+        0,
+        2,
+        1
+      ],
+      [
+        6,
+        321,
+        17,
+        5,
+        7,
+        2,
+        1
+      ],
+      [
+        9,
+        19,
+        310,
+        14,
+        20,
+        1,
+        3
+      ],
+      [
+        2,
+        5,
+        13,
+        84,
+        3,
+        1,
+        0
+      ],
+      [
+        1,
+        7,
+        15,
+        2,
+        383,
+        2,
+        0
+      ],
+      [
+        7,
+        1,
+        3,
+        2,
+        1,
+        298,
+        3
+      ],
+      [
+        37,
+        11,
+        27,
+        0,
+        16,
+        49,
+        1349
+      ]
+    ],
+    "classes": [
+      "healthy",
+      "blast",
+      "brown_spot",
+      "leaf_smut",
+      "tungro",
+      "sheath_blight",
+      "not_rice"
+    ]
+  },
+  "calibration": {
+    "temperature": 0.9102,
+    "eceBefore": 0.03020508049514185,
+    "eceAfter": 0.02061802290201321
+  },
+  "tiers": [
+    {
+      "tier": "high",
+      "coverage": 0.9253024723829564,
+      "accuracy": 0.9437180216031836
+    },
+    {
+      "tier": "medium",
+      "coverage": 0.027880063124671225,
+      "accuracy": 0.49056603773584906
+    },
+    {
+      "tier": "low",
+      "coverage": 0.04681746449237244,
+      "accuracy": 0.43820224719101125
+    }
+  ],
+  "limitations": [
+    {
+      "en": "Trained from scratch on 8,863 Bangladesh field photos. On BD5 (detached leaves on white paper, Savar) 4-class macro-F1 is only 0.37: photos unlike field photos are unreliable.",
+      "bn": "৮,৮৬৩টি মাঠের ছবিতে শূন্য থেকে শেখানো। সাদা কাগজে রাখা ছেঁড়া পাতার ছবিতে (BD5) ফল ভালো নয়; মাঠে গাছের পাতার ছবি তুলুন।"
+    },
+    {
+      "en": "Leaf Smut images come from one source only and are most often confused with Brown Spot.",
+      "bn": "Leaf Smut-এর সব ছবি একটি উৎস থেকে; এটি প্রায়ই Brown Spot-এর সাথে গুলিয়ে যায়।"
+    },
+    {
+      "bn": "\"ধানপাতা নয়\" যাচাই অন্য ফসলের পাতা ও সাধারণ ছবিতে শেখানো; ধানের মতো ঘাস বা খুব ঝাপসা ছবিতে ভুল হতে পারে।",
+      "en": "The not-rice check was trained on other crops' leaves and everyday photos; rice-like grasses or very blurry photos can fool it."
+    }
+  ],
+  "notRice": {
+    "threshold": 0.9470907249450675,
+    "blendConfidenceCap": 0.98,
+    "rule": "not_rice only if gate p >= threshold AND max disease prob < blendConfidenceCap",
+    "screenRecapture": {
+      "riceFalseReject": 0.0005260389268805891,
+      "notRiceRejected": 0.74,
+      "macroF1SixClassWithGate": 0.6499577688583996
+    },
+    "riceValFalseReject": 0.0005257623554153522,
+    "riceTestFalseReject": 0.004208311415044713,
+    "notRiceValRejected": 0.9166666666666666,
+    "notRiceTestRejected": 0.905977165883143,
+    "macroF1SixClassBase": 0.8937359620868778,
+    "macroF1SixClassWithGate": 0.8925215187585986,
+    "sources": [
+      {
+        "name": "PlantDoc",
+        "licence": "CC BY 4.0",
+        "url": "https://github.com/pratikkayal/PlantDoc-Dataset"
+      },
+      {
+        "name": "COCO 2017 (only images licensed CC BY 2.0, no known copyright, or US Gov work)",
+        "licence": "per image",
+        "url": "https://cocodataset.org"
+      }
+    ],
+    "split": {
+      "train": 6945,
+      "val": 1488,
+      "test": 1489
+    },
+    "bd5GateOnly": {
+      "note": "BD5 (rice leaves on white paper) was split 70/15/15 and used to train/threshold the gate only; the disease blend never saw it.",
+      "split": {
+        "train": 1869,
+        "val": 401,
+        "test": 401
+      },
+      "testFalseReject": 0.0
+    }
+  }
+}
