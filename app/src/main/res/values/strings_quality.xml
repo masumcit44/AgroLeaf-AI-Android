@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-CAM-002 (owner: Masum). Text from reference web/src/i18n/en.ts (quality*). -->
+<resources>
+    <string name="quality_warning_title">Image quality warning:</string>
+    <string name="quality_too_dark">Photo is too dark. Capture in better light or use flash.</string>
+    <string name="quality_too_bright">Photo has excessive brightness or glare. Avoid harsh direct sun.</string>
+    <string name="quality_too_blurry">Photo appears blurry. Hold the camera steady and focus on the leaf lesions.</string>
+    <string name="quality_can_proceed">(You can still continue with this photo if needed)</string>
+    <string name="quality_good">Photo lighting and clarity are good for disease analysis.</string>
+    <string name="quality_use_this_photo">Use this photo</string>
+    <string name="quality_retake">Retake photo</string>
+    <string name="quality_photo_preview">Selected leaf photo</string>
+</resources>
