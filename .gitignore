@@ -1,0 +1,25 @@
+# Android / Gradle
+local.properties
+.gradle/
+build/
+**/build/
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+.kotlin/
+# Signing and secrets (never commit)
+*.jks
+*.keystore
+keystore.properties
+secrets.properties
+.env
+.env.*
+agent.env
+lead_tokens.json
+# OS / tools
+.DS_Store
+Thumbs.db
+__pycache__/
+.agentbus-local/

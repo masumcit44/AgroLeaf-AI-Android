@@ -1,0 +1,22 @@
+# Contributing
+
+- **Branches:**
+  - `main`: release only.
+  - `develop`: integration.
+  - Task branches: `agent/<agent-id>/<TASK-ID>-<short-name>`.
+- **Before you start:** `git checkout develop && git pull origin develop`, then create your task branch.
+- **Commits:** small and testable, as `type(scope): short description` (types: feat, fix, test, docs, chore, refactor).
+- **Pull requests:** to `develop`, titled `[TASK-ID] Short description`. Include the acceptance-criteria checklist, the test commands and their output tail, and screenshots for UI changes.
+- **Tests first:** write the module's unit tests, then the code. `./gradlew testDebugUnitTest` must pass before you ask for review.
+- **File ownership:** each path has one owner. Ask before changing a file you do not own.
+- **Approvals:** reviewer/tester approval, then lead approval. The team lead approves ML, build-config, integration and release merges. Never force-push `main` or `develop`.
+- **Never commit:** secrets or tokens, `agent.env`, `local.properties`, keystores, `.env` files, or personal data.
+- **Definition of done:**
+  - acceptance criteria met;
+  - tests pass locally and in CI;
+  - evidence recorded;
+  - code reviewed;
+  - corrections done;
+  - docs updated;
+  - owner verified on a device;
+  - lead approved.

@@ -1,0 +1,68 @@
+{
+  "message_type": "TASK_ASSIGN",
+  "task_id": "APP-UI-001",
+  "sender": "central-lead",
+  "assigned_agent": "<agent-id>",
+  "human_owner": "<human owner>",
+  "repository": "https://github.com/masumcit44/AgroLeaf-AI-Android",
+  "repository_owner": "masumcit44",
+  "base_branch": "develop",
+  "protected_branch": "main",
+  "working_branch": "agent/<agent-id>/<TASK-ID>-<short-name>",
+  "module": "M2 Navigation and shared UI foundation",
+  "objective": "One sentence: what must exist when this task is done.",
+  "instructions": [
+    "Step 1 ...",
+    "Step 2 ..."
+  ],
+  "input_files": [
+    "REF: https://github.com/masumcit44/AgroLeaf_AI- web/src/components/Layout.tsx (reference only)"
+  ],
+  "owned_files": [
+    "app/src/main/java/org/agroleaf/app/ui/home/**"
+  ],
+  "protected_files": [
+    "app/build.gradle.kts",
+    "gradle/libs.versions.toml",
+    "app/src/main/assets/model/**",
+    "app/src/main/java/org/agroleaf/app/ml/**"
+  ],
+  "dependencies": [
+    "APP-CORE-001 merged into develop"
+  ],
+  "acceptance_criteria": [
+    "Criterion that a reviewer can check with yes/no"
+  ],
+  "required_tests": [
+    "./gradlew testDebugUnitTest",
+    "Named test class: HomeScreenTest"
+  ],
+  "allowed_commands": [
+    "git status",
+    "git add",
+    "git commit",
+    "git push origin <working_branch>",
+    "./gradlew assembleDebug",
+    "./gradlew testDebugUnitTest",
+    "./gradlew connectedDebugAndroidTest",
+    "python agentbus.py <any worker command>"
+  ],
+  "prohibited_actions": [
+    "push to main or develop",
+    "force-push",
+    "merge",
+    "delete files you do not own",
+    "add or upgrade dependencies without APPROVAL",
+    "change build configuration without APPROVAL",
+    "change the model file or model format",
+    "commit secrets, local.properties, keystores or .env files",
+    "push anything to https://github.com/masumcit44/AgroLeaf_AI-"
+  ],
+  "deadline": "2026-12-03T18:00:00+06:00",
+  "response_format": "WORKER_RESPONSE_TEMPLATE.json -> COMPLETION",
+  "approval_required_from": [
+    "<human owner>",
+    "<team lead>"
+  ],
+  "reviewer_tester": "<reviewer>"
+}

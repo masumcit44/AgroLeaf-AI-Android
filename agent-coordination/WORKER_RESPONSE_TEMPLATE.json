@@ -1,0 +1,67 @@
+{
+  "_how_to_use": "Copy the block you need into report.json, fill it in, then send it with: python agentbus.py send --type <TYPE> --task <TASK_ID> --state <STATE> --text \"<one line>\" --data-file report.json",
+  "ACK": {
+    "task_id": "APP-UI-001",
+    "status": "ACKNOWLEDGED",
+    "understood_objective": "Restate the objective in one sentence.",
+    "planned_steps": ["..."],
+    "questions": []
+  },
+  "PROGRESS": {
+    "task_id": "APP-UI-001",
+    "status": "IN_PROGRESS",
+    "work_completed": ["..."],
+    "next_step": "...",
+    "eta": "2026-12-03T15:00:00+06:00",
+    "risks": []
+  },
+  "QUESTION": {
+    "task_id": "APP-UI-001",
+    "status": "IN_PROGRESS",
+    "question": "One clear question.",
+    "options_considered": ["A ...", "B ..."],
+    "recommended_option": "A",
+    "blocking": false
+  },
+  "BLOCKER": {
+    "task_id": "APP-UI-001",
+    "status": "IN_PROGRESS",
+    "blocker": "What stops the work.",
+    "evidence": "Exact error text or command output (trimmed).",
+    "tried": ["..."],
+    "needs": "What you need from the lead or another member."
+  },
+  "TEST_RESULT": {
+    "task_id": "APP-UI-001",
+    "status": "TEST_PASSED",
+    "tests_executed": ["./gradlew testDebugUnitTest"],
+    "passed_tests": ["HomeScreenTest.showsScanButton"],
+    "failed_tests": [],
+    "device": "emulator Pixel 6 API 34 / or real phone model",
+    "evidence": "Last lines of the test output."
+  },
+  "APPROVAL_REQUEST": {
+    "task_id": "APP-UI-001",
+    "action": "Add dependency androidx.navigation:navigation-compose:<version>",
+    "reason": "...",
+    "risk": "...",
+    "reversible": true
+  },
+  "COMPLETION": {
+    "task_id": "APP-UI-001",
+    "status": "READY_FOR_REVIEW",
+    "work_completed": ["..."],
+    "files_changed": ["app/src/main/java/org/agroleaf/app/ui/home/HomeScreen.kt"],
+    "tests_executed": ["./gradlew testDebugUnitTest"],
+    "passed_tests": ["..."],
+    "failed_tests": [],
+    "commit_hash": "abc1234",
+    "branch": "agent/<agent-id>/APP-UI-001-home-screen",
+    "acceptance_criteria_check": [{"criterion": "...", "met": true, "evidence": "..."}],
+    "human_owner_verified": false,
+    "questions": [],
+    "blockers": [],
+    "risks": [],
+    "recommended_next_action": "..."
+  }
+}
