@@ -11,7 +11,7 @@ import kotlin.math.roundToInt
 /** Port of web/src/ai/abstain.test.ts plus the C2 hardening cases of engineHardening.test.ts. */
 class AbstainTest {
 
-    private val thresholds = Thresholds(high = 0.85f, medium = 0.60f, healthyHigh = 0.85f, notRice = 0.9471f)
+    private val thresholds = Thresholds(high = 0.85, medium = 0.60, healthyHigh = 0.85, notRice = 0.9471)
 
     private val baseOrder = listOf("healthy", "blast", "brown_spot", "leaf_smut", "tungro", "sheath_blight", "not_rice")
 
