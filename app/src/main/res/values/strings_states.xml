@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-UI-003 (owner: Jahid Hasan). Loading, error, and offline state strings (English). -->
+<resources>
+    <string name="states_loading_title">Analyzing leaf photo…</string>
+    <string name="states_loading_subtitle">Running the offline AI model on your phone. Please wait.</string>
+    <string name="states_offline_badge">Works offline — no internet needed</string>
+
+    <string name="states_error_banner_offline_hint">AgroLeaf AI works completely offline on your phone.</string>
+    <string name="states_action_retry">Try again</string>
+    <string name="states_action_choose_another_photo">Choose another photo</string>
+
+    <string name="states_error_model_load_title">Could not start the leaf model</string>
+    <string name="states_error_model_load_message">The offline AI model could not be loaded right now. Try again, or restart the app if this continues.</string>
+    <string name="states_error_model_load_action">Tap Try again to reload the offline model.</string>
+
+    <string name="states_error_image_unreadable_title">Could not read this photo</string>
+    <string name="states_error_image_unreadable_message">This image file may be damaged or unsupported. Please choose another clear JPG, PNG, or WebP leaf photo.</string>
+    <string name="states_error_image_unreadable_action">Choose another clear rice-leaf photo.</string>
+
+    <string name="states_error_permission_denied_title">Camera or photo access needed</string>
+    <string name="states_error_permission_denied_message">Permission was denied. You can try granting permission again, or choose another photo from your gallery.</string>
+    <string name="states_error_permission_denied_action">Try again to grant access or pick a photo from gallery.</string>
+
+    <string name="states_error_out_of_memory_title">Phone memory is low</string>
+    <string name="states_error_out_of_memory_message">There was not enough free memory to process this photo. Close other apps and try again, or pick a smaller photo.</string>
+    <string name="states_error_out_of_memory_action">Close background apps and try again, or pick another photo.</string>
+
+    <string name="states_error_storage_full_title">Phone storage is full</string>
+    <string name="states_error_storage_full_message">Not enough storage space is available on your phone. Free up a little space and try again.</string>
+    <string name="states_error_storage_full_action">Free some phone storage and tap Try again.</string>
+</resources>
