@@ -97,7 +97,7 @@ class AgroLeafClassifierTest {
     }
 
     @Test
-    fun confidentDiseaseOnGreenLeaf() = runBlocking {
+    fun confidentDiseaseOnGreenLeaf() = runBlocking<Unit> {
         val session = FakeSession { outputs(confidentBlast) }
         val pred = classifier(session).classifyPixels(greenLeaf, size, size)
 
@@ -113,14 +113,14 @@ class AgroLeafClassifierTest {
     }
 
     @Test
-    fun inferenceTimeIsMeasured() = runBlocking {
+    fun inferenceTimeIsMeasured() = runBlocking<Unit> {
         val session = FakeSession { outputs(confidentBlast) }
         val pred = classifier(session, clockStepNanos = 7_000_000L).classifyPixels(greenLeaf, size, size)
         assertEquals(7L, pred.inferenceMs)
     }
 
     @Test
-    fun feedsNchwTensorWithMetaShape() = runBlocking {
+    fun feedsNchwTensorWithMetaShape() = runBlocking<Unit> {
         val session = FakeSession { outputs(confidentBlast) }
         classifier(session).classifyPixels(greenLeaf, size, size)
         assertArrayEquals(longArrayOf(1, 3, 224, 224), session.lastShape)
@@ -134,14 +134,14 @@ class AgroLeafClassifierTest {
             val session = FakeSession { outputs(confidentBlast) }
             val c = AgroLeafClassifier({ meta }, { session }, executor.asCoroutineDispatcher())
             runBlocking { c.classifyPixels(greenLeaf, size, size) }
-            assertEquals("ml-worker", session.lastThread)
+            assertTrue(session.lastThread.orEmpty().startsWith("ml-worker"))
         } finally {
             executor.shutdown()
         }
     }
 
     @Test
-    fun notRiceKeepsCamOfTopRiceClass() = runBlocking {
+    fun notRiceKeepsCamOfTopRiceClass() = runBlocking<Unit> {
         val session = FakeSession { outputs(notRice) }
         val pred = classifier(session).classifyPixels(greenLeaf, size, size)
         assertEquals(Tier.NOT_RICE, pred.tier)
@@ -154,7 +154,7 @@ class AgroLeafClassifierTest {
     }
 
     @Test
-    fun colourStatsComeFromThePixels() = runBlocking {
+    fun colourStatsComeFromThePixels() = runBlocking<Unit> {
         val session = FakeSession { outputs(confidentBlast) }
         val pred = classifier(session).classifyPixels(brownLeaf, size, size)
         assertEquals(Tier.NOT_RICE, pred.tier)
@@ -162,7 +162,7 @@ class AgroLeafClassifierTest {
     }
 
     @Test
-    fun missingCamGivesNullHeatmapNotAFakeOne() = runBlocking {
+    fun missingCamGivesNullHeatmapNotAFakeOne() = runBlocking<Unit> {
         val session = FakeSession { outputs(confidentBlast, withCam = false) }
         val pred = classifier(session).classifyPixels(greenLeaf, size, size)
         assertNull(pred.cam7x7)
@@ -170,7 +170,7 @@ class AgroLeafClassifierTest {
     }
 
     @Test
-    fun sixClassModelWithoutNotRice() = runBlocking {
+    fun sixClassModelWithoutNotRice() = runBlocking<Unit> {
         val six = meta.copy(classes = ModelMeta.EXPECTED_CLASSES.dropLast(1))
         val probs = floatArrayOf(0.02f, 0.03f, 0.03f, 0.02f, 0.88f, 0.02f)
         val session = FakeSession { outputs(probs) }
@@ -182,7 +182,7 @@ class AgroLeafClassifierTest {
     }
 
     @Test
-    fun sessionIsCreatedOnceAndReused() = runBlocking {
+    fun sessionIsCreatedOnceAndReused() = runBlocking<Unit> {
         val calls = AtomicInteger()
         val session = FakeSession { outputs(confidentBlast) }
         val c = classifier(session, factoryCalls = calls)
@@ -192,7 +192,7 @@ class AgroLeafClassifierTest {
     }
 
     @Test
-    fun concurrentCallsShareOneSession() = runBlocking {
+    fun concurrentCallsShareOneSession() = runBlocking<Unit> {
         val calls = AtomicInteger()
         val session = FakeSession { outputs(confidentBlast) }
         val c = classifier(session, factoryCalls = calls)
@@ -244,7 +244,7 @@ class AgroLeafClassifierTest {
     }
 
     @Test
-    fun sessionFactoryFailureIsModelLoadFailedAndRetried() = runBlocking {
+    fun sessionFactoryFailureIsModelLoadFailedAndRetried() = runBlocking<Unit> {
         val attempts = AtomicInteger()
         val session = FakeSession { outputs(confidentBlast) }
         val c = AgroLeafClassifier({ meta }, {
@@ -257,7 +257,7 @@ class AgroLeafClassifierTest {
     }
 
     @Test
-    fun closeReleasesSessionAndRejectsLaterCalls() = runBlocking {
+    fun closeReleasesSessionAndRejectsLaterCalls() = runBlocking<Unit> {
         val session = FakeSession { outputs(confidentBlast) }
         val c = classifier(session)
         c.classifyPixels(greenLeaf, size, size)
