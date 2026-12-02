@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-CAM-002 (owner: Masum). Text from reference web/src/i18n/bn.ts (quality*). -->
+<resources>
+    <string name="quality_warning_title">ছবির গুণমান সতর্কতা:</string>
+    <string name="quality_too_dark">ছবিটি খুব অন্ধকার। আরও আলোতে বা ফ্ল্যাশ দিয়ে পরিষ্কার ছবি তুলুন।</string>
+    <string name="quality_too_bright">ছবিতে অতিরিক্ত আলো পড়েছে। সরাসরি তীব্র রোদ বা অতিরিক্ত ফ্ল্যাশ এড়িয়ে তুলুন।</string>
+    <string name="quality_too_blurry">ছবিটি ঝাপসা দেখাচ্ছে। ক্যামেরা স্থির রেখে পাতার স্পষ্ট ছবি তুলুন।</string>
+    <string name="quality_can_proceed">(আপনি চাইলে এই ছবি দিয়েই চালিয়ে যেতে পারেন)</string>
+    <string name="quality_good">ছবির আলো ও স্পষ্টতা রোগ বিশ্লেষণের জন্য উপযুক্ত।</string>
+    <string name="quality_use_this_photo">এই ছবি দিয়েই চালিয়ে যান</string>
+    <string name="quality_retake">আবার ছবি তুলুন</string>
+    <string name="quality_photo_preview">বাছাই করা পাতার ছবি</string>
+</resources>
