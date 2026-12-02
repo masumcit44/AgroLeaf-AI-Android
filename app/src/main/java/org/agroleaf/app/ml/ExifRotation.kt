@@ -45,7 +45,7 @@ object ExifRotation {
     /** Returns an upright copy of [bitmap] for [orientation], or [bitmap] itself for 1/unknown. */
     fun upright(bitmap: Bitmap, orientation: Int): Bitmap {
         val m = matrixFor(orientation) ?: return bitmap
-        return Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, m, true)
+        return Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, m, false) // exact 90°/flip: no resampling
     }
 
     /**
