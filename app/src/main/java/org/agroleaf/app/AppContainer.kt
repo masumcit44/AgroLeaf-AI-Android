@@ -1,5 +1,6 @@
 package org.agroleaf.app
 
+import android.content.Context
 import org.agroleaf.app.core.contracts.Classifier
 import org.agroleaf.app.core.contracts.ContentRepository
 import org.agroleaf.app.core.contracts.HistoryRepository
@@ -8,13 +9,16 @@ import org.agroleaf.app.core.fakes.FakeClassifier
 import org.agroleaf.app.core.fakes.FakeContentRepository
 import org.agroleaf.app.core.fakes.FakeHistoryRepository
 import org.agroleaf.app.core.fakes.FakeImageSource
+import org.agroleaf.app.ml.AgroLeafClassifier
 
 /**
  * Manual DI container. For APP-CORE-001 every dependency is a fake; later tasks swap in
  * the real implementations here without changing the contracts.
  */
 class AppContainer(
-    val classifier: Classifier = FakeClassifier(),
+    /** With an app context the real on-device model is used; without one (UI/JVM tests) the fake. */
+    appContext: Context? = null,
+    val classifier: Classifier = appContext?.let { AgroLeafClassifier(it) } ?: FakeClassifier(),
     val imageSource: ImageSource = FakeImageSource(),
     val contentRepository: ContentRepository = FakeContentRepository(),
     val historyRepository: HistoryRepository = FakeHistoryRepository(),

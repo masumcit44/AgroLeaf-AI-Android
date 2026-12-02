@@ -31,10 +31,18 @@ class ModelMetaTest {
     @Test
     fun thresholdsMatchReferenceApp() {
         val t = ModelMeta.parse(metaText).thresholds
-        assertEquals(0.65f, t.high, 1e-6f)
-        assertEquals(0.57f, t.medium, 1e-6f)
-        assertEquals(0.72f, t.healthyHigh, 1e-6f)
-        assertEquals(0.9471f, t.notRice, 1e-6f)
+        // Parsed as Double, exactly the JSON literal (the reference compares in float64).
+        assertEquals(0.65, t.high, 0.0)
+        assertEquals(0.57, t.medium, 0.0)
+        assertEquals(0.72, t.healthyHigh, 0.0)
+        assertEquals(0.9471, t.notRice, 0.0)
+    }
+
+    @Test
+    fun sixClassMetaHasNoNotRiceIndex() {
+        val meta = ModelMeta.parse(metaText).copy(classes = ModelMeta.EXPECTED_CLASSES.dropLast(1))
+        assertEquals(-1, meta.notRiceIndex)
+        assertEquals(meta.classes, meta.riceClasses)
     }
 
     @Test

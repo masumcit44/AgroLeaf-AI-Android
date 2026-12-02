@@ -13,7 +13,7 @@ import org.junit.Test
 class PredictionBuilderTest {
 
     private val classes = ModelMeta.EXPECTED_CLASSES
-    private val thresholds = Thresholds(high = 0.65f, medium = 0.57f, healthyHigh = 0.72f, notRice = 0.9471f)
+    private val thresholds = Thresholds(high = 0.65, medium = 0.57, healthyHigh = 0.72, notRice = 0.9471)
     private val green = LeafColorStats(0.85, 0.05, 0.10, 0.65)
     private val dead = LeafColorStats(0.10, 0.75, 0.15, 0.40)
 

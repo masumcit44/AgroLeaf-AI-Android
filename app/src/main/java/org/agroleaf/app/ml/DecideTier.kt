@@ -16,10 +16,10 @@ import org.agroleaf.app.core.contracts.Tier
  * @param probs calibrated probabilities, any order; ties keep the first entry.
  */
 fun decideTier(probs: List<ClassScore>, thresholds: Thresholds): Tier {
-    if (notRiceProbability(probs) >= thresholds.notRice) return Tier.NOT_RICE
+    if (notRiceProbability(probs).toDouble() >= thresholds.notRice) return Tier.NOT_RICE
 
     val top1 = topRiceClass(probs) ?: return Tier.LOW
-    val p = top1.probability
+    val p = top1.probability.toDouble() // float64 comparison, as in the reference
     val highBar = if (top1.classId == HEALTHY_ID) thresholds.healthyHigh else thresholds.high
     return when {
         p >= highBar -> Tier.HIGH

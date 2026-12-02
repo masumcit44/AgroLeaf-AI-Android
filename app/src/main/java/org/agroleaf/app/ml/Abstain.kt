@@ -59,7 +59,7 @@ fun decideAbstention(
     context: AbstainContext = AbstainContext.SINGLE,
 ): AbstainReason {
     val notRice = notRiceProbability(probs)
-    if (notRice >= thresholds.notRice) return AbstainReason.NOT_RICE
+    if (notRice.toDouble() >= thresholds.notRice) return AbstainReason.NOT_RICE
 
     if (isDeadLeaf(probs, color, thresholds)) return AbstainReason.DEAD_LEAF
 
@@ -80,7 +80,7 @@ private fun isDeadLeaf(probs: List<ClassScore>, color: LeafColorStats, threshold
     val top = topRiceClass(probs)
     val yellowedTungro = top != null &&
         top.classId == TUNGRO_ID &&
-        top.probability >= thresholds.high &&
+        top.probability.toDouble() >= thresholds.high &&
         color.greenRatio >= AbstainThresholds.TUNGRO_KEEPS_GREEN_MIN
     return !yellowedTungro &&
         color.brownRatio >= AbstainThresholds.DEAD_BROWN_MIN &&

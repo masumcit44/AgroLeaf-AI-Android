@@ -3,13 +3,17 @@ package org.agroleaf.app.ml
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-/** Decision thresholds shipped with the model (see model_meta.json). */
+/**
+ * Decision thresholds shipped with the model (see model_meta.json). Kept as Double, exactly the
+ * JSON literal: the reference compares Float32 probabilities against float64 thresholds, so
+ * probabilities are widened with `toDouble()` before every comparison.
+ */
 @Serializable
 data class Thresholds(
-    val high: Float,
-    val medium: Float,
-    val healthyHigh: Float,
-    val notRice: Float,
+    val high: Double,
+    val medium: Double,
+    val healthyHigh: Double,
+    val notRice: Double,
 )
 
 /**
