@@ -29,7 +29,7 @@ fun softmax(logits: FloatArray, temperature: Float = 1.0f): FloatArray {
 
     var sum = 0.0
     for (i in 0 until n) {
-        val e = exp((probs[i] - max).toDouble())
+        val e = exp(probs[i].toDouble() - max.toDouble()) // subtract in double, like the reference
         probs[i] = e.toFloat()
         sum += e
     }

@@ -61,6 +61,7 @@ class AgroLeafClassifier internal constructor(
             throw ClassifierException(ClassifierException.Reason.INVALID_INPUT, "cannot read bitmap: ${e.message}", e)
         }
         classifyBlocking(pixels, upright.width, upright.height, start)
+            .also { if (upright !== bitmap) upright.recycle() } // free the rotated copy
     }
 
     /** Classifies upright packed ARGB pixels (row-major, as from `Bitmap.getPixels`). */
