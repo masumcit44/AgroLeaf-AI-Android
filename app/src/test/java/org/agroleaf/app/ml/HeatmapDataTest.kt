@@ -150,15 +150,18 @@ class HeatmapDataTest {
         heatmapArgb(FloatArray(49), 7, 7, 100_000, 100_000)
     }
 
-    @Test(expected = IllegalArgumentException::class)
-    fun nanInCamIsRejected() {
+    @Test
+    fun nanInCamDrawsTransparentInsteadOfCrashing() {
         val cam = FloatArray(49).also { it[3] = Float.NaN }
-        heatmapArgb(cam, 7, 7, 10, 10)
+        val out = heatmapArgb(cam, 7, 7, 7, 7)
+        org.junit.Assert.assertEquals(heatmapColor(0f), out[3])
     }
 
-    @Test(expected = IllegalArgumentException::class)
-    fun infinityInCamIsRejected() {
-        val cam = FloatArray(49).also { it[3] = Float.POSITIVE_INFINITY }
-        heatmapArgb(cam, 7, 7, 10, 10)
+    @Test
+    fun infinityInCamIsClampedInsteadOfCrashing() {
+        val cam = FloatArray(49).also { it[3] = Float.POSITIVE_INFINITY; it[4] = Float.NEGATIVE_INFINITY }
+        val out = heatmapArgb(cam, 7, 7, 7, 7)
+        org.junit.Assert.assertEquals(heatmapColor(1f), out[3])
+        org.junit.Assert.assertEquals(heatmapColor(0f), out[4])
     }
 }

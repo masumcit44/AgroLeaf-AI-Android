@@ -46,7 +46,7 @@ fun shouldShowHeatmap(prediction: Prediction): Boolean {
  *
  * @param cam row-major grid of [gridW] * [gridH] values in 0..1 (e.g. [Prediction.cam7x7], 7x7).
  * @throws IllegalArgumentException when a size is not positive, `cam.size != gridW * gridH`,
- *   `outW * outH` does not fit an IntArray, or [cam] holds NaN / infinity.
+ *   `outW * outH` does not fit an IntArray. NaN in [cam] draws as transparent, infinity is clamped.
  */
 fun heatmapArgb(cam: FloatArray, gridW: Int, gridH: Int, outW: Int, outH: Int): IntArray {
     require(gridW > 0 && gridH > 0) { "grid must be positive, got ${gridW}x$gridH" }
@@ -55,7 +55,11 @@ fun heatmapArgb(cam: FloatArray, gridW: Int, gridH: Int, outW: Int, outH: Int): 
         "cam has ${cam.size} values, grid ${gridW}x$gridH needs ${gridW.toLong() * gridH}"
     }
     require(outW.toLong() * outH <= MAX_OUTPUT_PIXELS) { "output ${outW}x$outH is too large" }
-    for (v in cam) require(v.isFinite()) { "cam holds a non-finite value" }
+    // Like the web: never crash the result screen on a bad value. NaN -> 0 (transparent), +/-Inf -> 1/0.
+    val g = if (cam.all { it.isFinite() }) cam else FloatArray(cam.size) { i ->
+        val v = cam[i]
+        if (v.isNaN()) 0f else v.coerceIn(0f, 1f)
+    }
 
     // Per-column source indices and weights, computed once.
     val x0 = IntArray(outW)
@@ -80,8 +84,8 @@ fun heatmapArgb(cam: FloatArray, gridW: Int, gridH: Int, outW: Int, outH: Int): 
         val base = y * outW
         for (x in 0 until outW) {
             val wx = fx[x]
-            val top = cam[row0 + x0[x]] * (1 - wx) + cam[row0 + x1[x]] * wx
-            val bottom = cam[row1 + x0[x]] * (1 - wx) + cam[row1 + x1[x]] * wx
+            val top = g[row0 + x0[x]] * (1 - wx) + g[row0 + x1[x]] * wx
+            val bottom = g[row1 + x0[x]] * (1 - wx) + g[row1 + x1[x]] * wx
             out[base + x] = heatmapColorOf(top * (1 - fy) + bottom * fy)
         }
     }
