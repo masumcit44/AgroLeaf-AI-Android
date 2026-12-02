@@ -47,6 +47,23 @@ Unified Bangladesh rice-leaf dataset (build v2):
 | Macro-F1, 6 classes, on photos of a screen | ≈ 0.65 | simulated screen re-photos | — |
 | Macro-F1, 4 classes, external | 0.37 | BD5 (leaves on white paper) | — |
 
+## Results by place (district / data source)
+
+No retraining: these are the numbers already measured for the shipped model. Sources:
+`MODEL_REPORT.md` = reference project `docs/MODEL_REPORT.md`; `report.json` = `app/src/main/assets/model/report.json`;
+`data README` = reference project `ml/data/README.md`.
+
+| Place | Data source | Used in training? | n | Classes | Metric | Value | Status |
+|---|---|---|---|---|---|---|---|
+| Gazipur, Sylhet/Dhaka (pooled) | RiceLeafDiseaseBD v3 (Gazipur) + BanglaRiceLeaf (BRRI Gazipur) + RiceLeafBD real-field (Sylhet/Dhaka), internal test split | Yes (other images from the same sources; test split held out) | 1,901 | 6 | Macro-F1, disease blend | 0.894 (0.893 with not-rice check on) | Measured (`MODEL_REPORT.md`; `report.json` `macroF1SixClassBase` / `WithGate`). Per-source split **not published**. |
+| Savar | RiceLeafDisease-BD5 v2, external test | No for the disease model | 2,671 | 4 (no brown_spot, no leaf_smut) | Macro-F1, 4 classes | 0.371 | Measured (`MODEL_REPORT.md`; counts in `data README`) |
+| Savar | RiceLeafDisease-BD5 v2, external test | No for the disease model | 2,671 | 4 | "High" tier: share of photos / accuracy | 36.5% / 37.7% | Measured (`MODEL_REPORT.md`, tier table) |
+| Savar | RiceLeafDisease-BD5 v2, held-out gate test part | Yes for the not-rice gate only (train part 1,869) | 401 | rice vs not rice | Rice leaves wrongly rejected as "not rice" | 0% (0 of 401) | Measured (`report.json` `bd5GateOnly`; `MODEL_REPORT.md`) |
+| Sirajganj | Mendeley hx6f852hw4 | No | — | — | — | — | **Not evaluated.** Data not yet in the build; planned. |
+| Pabna | Mendeley hx6f852hw4 | No | — | — | — | — | **Not evaluated.** Data not yet in the build; planned. |
+
+**Why Savar is low.** BD5 photos are detached leaves on white paper, shot indoors; every training photo is a field photo. That is a domain shift, and wrong answers go mostly to Blast and Sheath Blight. On BD5 only 36.5% of photos reach the "high" tier and 46.8% get "not sure", so the confidence tiers and the "আমি নিশ্চিত নই" answer hold back most of these weak predictions instead of showing them as confident results. We have no measured result for any other district.
+
 ## Confidence tiers (internal test)
 
 | Tier | Share of photos | Accuracy in tier |
