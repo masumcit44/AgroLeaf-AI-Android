@@ -49,6 +49,9 @@ object ScanRecordMapper {
         top1ClassId = entity.top1ClassId,
         top1Probability = entity.top1Probability,
         thumbnailPath = entity.thumbnailPath,
+        feedbackLabel = entity.feedbackLabel,
+        feedbackNote = entity.feedbackNote,
+        feedbackTimestampMs = entity.feedbackTimestampMs,
     )
 
     /**

@@ -23,4 +23,21 @@ class FakeHistoryRepository : HistoryRepository {
     override suspend fun deleteAll() {
         records.value = emptyList()
     }
+
+    override suspend fun delete(id: Long): Boolean {
+        var found = false
+        records.update { current -> current.filterNot { (it.id == id).also { hit -> found = found || hit } } }
+        return found
+    }
+
+    override suspend fun setFeedback(id: Long, label: String?, note: String?, timestampMs: Long?): Boolean {
+        var found = false
+        records.update { current ->
+            current.map {
+                if (it.id != id) it
+                else it.copy(feedbackLabel = label, feedbackNote = note, feedbackTimestampMs = timestampMs).also { found = true }
+            }
+        }
+        return found
+    }
 }
