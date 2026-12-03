@@ -109,7 +109,13 @@ fun AgroLeafRoot(
                     modifier = Modifier.padding(insets),
                     startDestination = startRoute,
                     onConsentAccepted = acceptConsent,
-                    onClearHistory = historyRepository::deleteAll,
+                    // IO: thumbnail files are deleted on the caller's dispatcher. NonCancellable:
+                    // leaving Settings mid-delete must not leave orphan photo files behind.
+                    onClearHistory = {
+                        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.NonCancellable) {
+                            historyRepository.deleteAll()
+                        }
+                    },
                 )
             }
         }

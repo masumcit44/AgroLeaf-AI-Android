@@ -11,5 +11,5 @@
     <string name="settings_clear_confirm_no">বাতিল</string>
     <string name="settings_history_cleared">ইতিহাস মুছে ফেলা হয়েছে।</string>
     <string name="settings_welcome">স্বাগত নির্দেশিকা</string>
-    <string name="settings_show_onboarding">স্বাগত পাতাগুলো আবার দেখুন</string>
+    <string name="settings_show_onboarding">স্বাগত পৃষ্ঠাগুলো আবার দেখুন</string>
 </resources>
