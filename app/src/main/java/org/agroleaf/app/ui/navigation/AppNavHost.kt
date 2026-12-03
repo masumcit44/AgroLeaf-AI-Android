@@ -199,7 +199,7 @@ fun AppNavHost(
             }
         }
         composable(Routes.ABOUT_MODEL) {
-            PlaceholderScreen(R.string.title_about_model, Routes.ABOUT_MODEL, onBack = back)
+            org.agroleaf.app.ui.aboutmodel.AboutModelRoute(language = language, onBack = back)
         }
         composable(Routes.ABOUT) {
             val context = LocalContext.current

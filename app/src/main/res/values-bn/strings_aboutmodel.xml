@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-DATA-005 (About-this-model screen). Bangla. -->
+<resources>
+    <string name="aboutmodel_disclaimer">এটি প্রাথমিক যাচাইয়ের সহায়ক, রোগ নির্ণয় নয়। সবসময় কৃষি কর্মকর্তার সাথে নিশ্চিত করুন অথবা ১৬১২৩ (কৃষি কল সেন্টার)-এ ফোন করুন।</string>
+    <string name="aboutmodel_version">মডেল সংস্করণ: %1$s</string>
+    <string name="aboutmodel_scratch">বাংলাদেশের ধানপাতার ছবিতে শূন্য থেকে শেখানো (আগে-শেখানো কোনো মডেল ব্যবহার হয়নি)।</string>
+    <string name="aboutmodel_not_scratch">শূন্য থেকে শেখানো নয়।</string>
+    <string name="aboutmodel_offline">আপনার ফোনেই চলে, ইন্টারনেট লাগে না। আপনার ছবি ফোনের বাইরে যায় না।</string>
+    <string name="aboutmodel_data">ছবি: শেখানোর জন্য %1$sটি, যাচাইয়ের জন্য %2$sটি, অভ্যন্তরীণ টেস্টের জন্য %3$sটি।</string>
+    <string name="aboutmodel_classes_title">এটি কী কী আলাদা করতে পারে</string>
+    <string name="aboutmodel_classes_body">ধানপাতার ৬টি অবস্থা, আর ছবিটি আদৌ ধানপাতা কি না তার একটি যাচাই:</string>
+    <string name="aboutmodel_tiers_title">আস্থার স্তর কীভাবে কাজ করে</string>
+    <string name="aboutmodel_tier_high">উচ্চ: প্রথম উত্তরে অন্তত %1$s নিশ্চয়তা (সুস্থ পাতার জন্য %2$s)। রোগের নাম দেখানো হয়।</string>
+    <string name="aboutmodel_tier_medium">মাঝারি: অন্তত %1$s নিশ্চয়তা। প্রথম দুটি উত্তর দেখানো হয় এবং আরেকটি ছবি তুলতে বলা হয়।</string>
+    <string name="aboutmodel_tier_low">নিশ্চিত নই: এর কম হলে অ্যাপ আন্দাজ না করে \"আমি নিশ্চিত নই\" বলে।</string>
+    <string name="aboutmodel_tier_not_rice">ধান নয়: \"ধানপাতা নয়\" যাচাইয়ে ছবিটি ধানপাতা নয় বলে ধরা পড়েছে। কোনো রোগ দেখানো হয় না।</string>
+    <string name="aboutmodel_tiers_measured">অভ্যন্তরীণ টেস্টে প্রতিটি স্তরের ফল:</string>
+    <string name="aboutmodel_tier_name_high">উচ্চ</string>
+    <string name="aboutmodel_tier_name_medium">মাঝারি</string>
+    <string name="aboutmodel_tier_name_low">নিশ্চিত নই</string>
+    <string name="aboutmodel_metrics_title">এটি কতটা নির্ভুল?</string>
+    <string name="aboutmodel_metrics_body">প্রতিটি সংখ্যার সাথে কোন টেস্টে এবং কতটি ছবিতে (n) মাপা হয়েছে তা দেখানো হয়েছে।</string>
+    <string name="aboutmodel_places_title">জায়গা অনুযায়ী ফল</string>
+    <string name="aboutmodel_places_body">ছবি কোথায় ও কীভাবে তোলা হয়েছে তার ওপর নির্ভুলতা নির্ভর করে।</string>
+    <string name="aboutmodel_weakness">জানা দুর্বলতা</string>
+    <string name="aboutmodel_test_set">টেস্ট: %1$s</string>
+    <string name="aboutmodel_n">n = %1$sটি ছবি</string>
+    <string name="aboutmodel_metric_cd">%1$s: %2$s। টেস্ট: %3$s। n = %4$sটি ছবি।</string>
+    <string name="aboutmodel_source">ডেটা: %1$s</string>
+    <string name="aboutmodel_limits_title">জানা সীমাবদ্ধতা</string>
+    <string name="aboutmodel_error">মডেলের রিপোর্ট লোড করা যায়নি।</string>
+    <string name="aboutmodel_class_healthy">সুস্থ পাতা</string>
+    <string name="aboutmodel_class_blast">ব্লাস্ট</string>
+    <string name="aboutmodel_class_brown_spot">বাদামি দাগ</string>
+    <string name="aboutmodel_class_leaf_smut">পাতার স্মাট</string>
+    <string name="aboutmodel_class_tungro">টুংরো</string>
+    <string name="aboutmodel_class_sheath_blight">খোলপোড়া</string>
+    <string name="aboutmodel_class_not_rice">ধানপাতা নয় (যাচাই)</string>
+</resources>
