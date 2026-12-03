@@ -1,6 +1,7 @@
 package org.agroleaf.app
 
 import android.content.Context
+import org.agroleaf.app.capture.AndroidImageSource
 import org.agroleaf.app.core.contracts.Classifier
 import org.agroleaf.app.core.contracts.ContentRepository
 import org.agroleaf.app.core.contracts.HistoryRepository
@@ -19,7 +20,7 @@ class AppContainer(
     /** With an app context the real on-device model is used; without one (UI/JVM tests) the fake. */
     appContext: Context? = null,
     val classifier: Classifier = appContext?.let { AgroLeafClassifier(it) } ?: FakeClassifier(),
-    val imageSource: ImageSource = FakeImageSource(),
+    val imageSource: ImageSource = appContext?.let { AndroidImageSource(it) } ?: FakeImageSource(),
     val contentRepository: ContentRepository = FakeContentRepository(),
     // APP-DATA-003: Room history with an app context, in-memory fake otherwise.
     val historyRepository: HistoryRepository =

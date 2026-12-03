@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-CAM-001. Button/error text from reference web/src/i18n/en.ts (capture*, err*, sample*). -->
+<resources>
+    <string name="capture_title">Scan a rice leaf</string>
+    <string name="capture_back">Back</string>
+    <string name="capture_take_photo">Take photo</string>
+    <string name="capture_camera_btn">Take with Camera</string>
+    <string name="capture_gallery_btn">Choose from Gallery</string>
+    <string name="capture_gallery_btn_desc">Select saved leaf photo</string>
+    <string name="capture_framing_hint">Fill the frame with one leaf, in good light, and hold steady.</string>
+    <string name="capture_framing_overlay">Leaf framing guide</string>
+    <string name="capture_camera_preview">Camera preview</string>
+    <string name="capture_capturing">Taking photo…</string>
+    <string name="capture_failed">Could not take the photo. Please try again or choose from the gallery.</string>
+    <string name="capture_permission_rationale_title">Camera permission</string>
+    <string name="capture_permission_rationale">AgroLeaf AI uses the camera only to photograph rice leaves. Photos stay on this phone and are never uploaded.</string>
+    <string name="capture_permission_allow">Allow camera</string>
+    <string name="capture_permission_denied">Camera permission was denied. You can still choose a photo from the gallery or try a sample photo.</string>
+    <string name="capture_permission_open_settings">Open settings</string>
+    <string name="capture_no_camera">No camera found on this device. Choose a photo from the gallery instead.</string>
+    <string name="capture_err_invalid_format">Only JPG, PNG or WebP images are supported.</string>
+    <string name="capture_err_file_too_large">Image file size must not exceed 10 MB.</string>
+    <string name="capture_err_load_failed">Failed to process image. Please choose another photo.</string>
+    <string name="capture_sample_heading">Try Sample Leaf Photos</string>
+    <string name="capture_sample_credit">Sample photos: RiceLeafDiseaseBD v3 (CC BY 4.0) and BanglaRiceLeaf (CC0 1.0).</string>
+    <string name="capture_sample_cd">Sample leaf photo: %1$s</string>
+</resources>
