@@ -65,7 +65,8 @@ fun DiseaseCardView(
     modifier: Modifier = Modifier,
     onStopAudio: () -> Unit = {},
     isAudioPlaying: (() -> Boolean)? = null,
-    onCallHelpline: (() -> Unit)? = null,
+    /** Returns false when no dialer could be opened; the view then shows a text fallback. */
+    onCallHelpline: (() -> Boolean)? = null,
 ) {
     val res = rememberLocalizedResources(language)
     val context = LocalContext.current
@@ -123,7 +124,7 @@ fun DiseaseCardView(
 
         HelplineCallout(
             res = res,
-            onCall = onCallHelpline ?: { Helpline.dial(context); Unit },
+            onCall = onCallHelpline ?: { Helpline.dial(context) },
         )
     }
 }
@@ -218,8 +219,9 @@ private fun AudioPlayButton(
 }
 
 @Composable
-private fun HelplineCallout(res: Resources, onCall: () -> Unit) {
+private fun HelplineCallout(res: Resources, onCall: () -> Boolean) {
     val callDescription = res.getString(R.string.card_call_16123_cd)
+    var noDialer by remember { mutableStateOf(false) }
     Surface(
         modifier = Modifier
             .fillMaxWidth()
@@ -237,7 +239,7 @@ private fun HelplineCallout(res: Resources, onCall: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
             )
             Button(
-                onClick = onCall,
+                onClick = { noDialer = !onCall() },
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = MIN_TOUCH)
@@ -245,6 +247,16 @@ private fun HelplineCallout(res: Resources, onCall: () -> Unit) {
                     .testTag(TAG_CALL),
             ) {
                 Text(res.getString(R.string.card_call_16123))
+            }
+            if (noDialer) {
+                Text(
+                    text = res.getString(R.string.card_call_no_dialer),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    modifier = Modifier
+                        .semantics { liveRegion = LiveRegionMode.Polite }
+                        .testTag(TAG_CALL_NO_DIALER),
+                )
             }
         }
     }
@@ -294,6 +306,7 @@ const val TAG_AUDIO = "card_audio_button"
 const val TAG_AUDIO_UNAVAILABLE = "card_audio_unavailable"
 const val TAG_HELPLINE = "card_helpline"
 const val TAG_CALL = "card_call_16123"
+const val TAG_CALL_NO_DIALER = "card_call_no_dialer"
 
 private val MIN_TOUCH = 48.dp
 private const val AUDIO_POLL_MS = 400L

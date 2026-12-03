@@ -21,4 +21,5 @@
     <string name="card_confirm_officer">This is a screening result, not a final diagnosis. Confirm with your local agriculture officer before acting.</string>
     <string name="card_call_16123">Call 16123</string>
     <string name="card_call_16123_cd">Call Krishi Call Centre 16123</string>
+    <string name="card_call_no_dialer">No phone app found on this device. Please call 16123 from another phone.</string>
 </resources>

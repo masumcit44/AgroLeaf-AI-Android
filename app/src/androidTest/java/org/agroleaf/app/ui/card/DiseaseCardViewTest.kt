@@ -31,7 +31,7 @@ class DiseaseCardViewTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val repository = AssetContentRepository(context)
 
-    private fun show(lang: String, onPlay: () -> Boolean = { true }, onCall: () -> Unit = {}) {
+    private fun show(lang: String, onPlay: () -> Boolean = { true }, onCall: () -> Boolean = { true }) {
         val card = repository.card("blast", lang)!!
         compose.setContent {
             MaterialTheme {
@@ -54,7 +54,7 @@ class DiseaseCardViewTest {
     @Test
     fun callButtonInvokesHelpline() {
         var calls = 0
-        show("en", onCall = { calls++ })
+        show("en", onCall = { calls++; true })
         compose.onNodeWithTag(TAG_CALL).performScrollTo().performClick()
         assertEquals(1, calls)
     }
@@ -74,6 +74,23 @@ class DiseaseCardViewTest {
         show("en", onPlay = { false })
         compose.onNodeWithTag(TAG_AUDIO).performClick()
         compose.onNodeWithTag(TAG_AUDIO_UNAVAILABLE).assertIsDisplayed()
+    }
+
+    @Test
+    fun missingDialerShowsTextFallback() {
+        show("en", onCall = { false })
+        compose.onNodeWithTag(TAG_CALL).performScrollTo().performClick()
+        compose.onNodeWithTag(TAG_CALL_NO_DIALER).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun sectionsRenderInReferenceOrder() {
+        show("en")
+        val tops = listOf(
+            CardSectionType.SYMPTOMS, CardSectionType.CAUSES, CardSectionType.PREVENTION,
+            CardSectionType.WHEN_TO_CALL, CardSectionType.SOURCES,
+        ).map { compose.onNodeWithTag(sectionTag(it)).fetchSemanticsNode().positionInRoot.y }
+        assertEquals(tops.sorted(), tops)
     }
 
     @Test

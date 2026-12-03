@@ -26,13 +26,13 @@ class CardSectionsTest {
     )
 
     @Test
-    fun sectionsFollowFixedOrderSymptomsFirstThenSafeSteps() {
+    fun sectionsFollowWebReferenceOrder() {
         val types = CardSections.sectionsFor(sample).map { it.type }
         assertEquals(
             listOf(
                 CardSectionType.SYMPTOMS,
-                CardSectionType.PREVENTION,
                 CardSectionType.CAUSES,
+                CardSectionType.PREVENTION,
                 CardSectionType.WHEN_TO_CALL,
                 CardSectionType.SOURCES,
             ),
