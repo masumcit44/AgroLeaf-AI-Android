@@ -1,18 +1,61 @@
 package org.agroleaf.app.audio
 
 import android.content.Context
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
 import android.media.MediaPlayer
+import android.os.Build
+import android.util.Log
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
 import org.agroleaf.app.R
 import org.agroleaf.app.core.contracts.Tier
 
+/**
+ * Plays the bundled offline Bangla clips (res/raw, no network).
+ *
+ * - One clip at a time: a new play() (second tap) stops the previous clip first.
+ * - Stops on ON_STOP (screen leaves) and releases everything on ON_DESTROY.
+ * - Requests transient audio focus and stops when focus is lost (e.g. a phone call).
+ * - Never throws for a missing/broken clip: play() returns false and the UI keeps
+ *   the on-screen text as the fallback.
+ *
+ * Clip provenance: synthetic speech generated offline with Microsoft Edge neural TTS
+ * (voice bn-BD-NabanitaNeural) via edge-tts, copied byte-identical from the AgroLeaf web
+ * app (web/public/audio). No recordings of real people.
+ *
+ * Main-thread use only.
+ */
 class AudioPlayer(context: Context, lifecycleOwner: LifecycleOwner) : AutoCloseable {
     private val appContext = context.applicationContext
+    private val audioManager = appContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager?
     private val lifecycle = lifecycleOwner.lifecycle
     private var player: MediaPlayer? = null
     private var closed = false
+
+    private val audioAttributes = AudioAttributes.Builder()
+        .setUsage(AudioAttributes.USAGE_MEDIA)
+        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+        .build()
+
+    private val focusListener = AudioManager.OnAudioFocusChangeListener { change ->
+        if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) {
+            stop()
+        }
+    }
+
+    private val focusRequest: AudioFocusRequest? =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+                .setAudioAttributes(audioAttributes)
+                .setOnAudioFocusChangeListener(focusListener)
+                .build()
+        } else {
+            null
+        }
+
     private val lifecycleObserver = LifecycleEventObserver { _, event ->
         when (event) {
             Lifecycle.Event.ON_STOP -> stop()
@@ -25,27 +68,44 @@ class AudioPlayer(context: Context, lifecycleOwner: LifecycleOwner) : AutoClosea
         lifecycle.addObserver(lifecycleObserver)
     }
 
-    fun play(tier: Tier, classId: String) {
-        check(!closed) { "Audio player is closed" }
-        val clipName = ClipMapper.clipName(tier, classId)
-        val resourceId = resourceIdFor(clipName)
+    val isPlaying: Boolean get() = player != null
 
+    /** Returns true if the clip started; false if it is unknown, missing or failed to start. */
+    fun play(tier: Tier, classId: String): Boolean {
+        if (closed) return false
         stop()
-        val newPlayer = MediaPlayer.create(appContext, resourceId)
-            ?: throw IllegalStateException("Unable to create audio player for '$clipName'")
-        player = newPlayer
-        newPlayer.setOnCompletionListener { completedPlayer ->
-            if (player === completedPlayer) {
-                player = null
-            }
-            completedPlayer.release()
+        val clipName = runCatching { ClipMapper.clipName(tier, classId) }.getOrElse {
+            Log.w(TAG, "No clip for $tier/$classId", it)
+            return false
         }
-        try {
+        val resourceId = resourceIdFor(clipName) ?: run {
+            Log.w(TAG, "No raw audio resource registered for '$clipName'")
+            return false
+        }
+        val newPlayer = MediaPlayer.create(
+            appContext,
+            resourceId,
+            audioAttributes,
+            AudioManager.AUDIO_SESSION_ID_GENERATE,
+        ) ?: run {
+            Log.w(TAG, "Unable to create audio player for '$clipName'")
+            return false
+        }
+        newPlayer.setOnCompletionListener { finished -> releaseIfCurrent(finished) }
+        newPlayer.setOnErrorListener { failed, what, extra ->
+            Log.w(TAG, "Playback error $what/$extra for '$clipName'")
+            releaseIfCurrent(failed)
+            true
+        }
+        player = newPlayer
+        requestFocus()
+        return try {
             newPlayer.start()
+            true
         } catch (error: IllegalStateException) {
-            player = null
-            newPlayer.release()
-            throw error
+            Log.w(TAG, "Unable to start '$clipName'", error)
+            stop()
+            false
         }
     }
 
@@ -56,8 +116,11 @@ class AudioPlayer(context: Context, lifecycleOwner: LifecycleOwner) : AutoClosea
             if (activePlayer.isPlaying) {
                 activePlayer.stop()
             }
+        } catch (error: IllegalStateException) {
+            Log.w(TAG, "Stop failed", error)
         } finally {
             activePlayer.release()
+            abandonFocus()
         }
     }
 
@@ -71,7 +134,39 @@ class AudioPlayer(context: Context, lifecycleOwner: LifecycleOwner) : AutoClosea
         }
     }
 
-    private fun resourceIdFor(clipName: String): Int = when (clipName) {
+    private fun releaseIfCurrent(mediaPlayer: MediaPlayer) {
+        if (player === mediaPlayer) {
+            stop()
+        } else {
+            mediaPlayer.release()
+        }
+    }
+
+    private fun requestFocus() {
+        val manager = audioManager ?: return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            focusRequest?.let { manager.requestAudioFocus(it) }
+        } else {
+            @Suppress("DEPRECATION")
+            manager.requestAudioFocus(
+                focusListener,
+                AudioManager.STREAM_MUSIC,
+                AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK,
+            )
+        }
+    }
+
+    private fun abandonFocus() {
+        val manager = audioManager ?: return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            focusRequest?.let { manager.abandonAudioFocusRequest(it) }
+        } else {
+            @Suppress("DEPRECATION")
+            manager.abandonAudioFocus(focusListener)
+        }
+    }
+
+    private fun resourceIdFor(clipName: String): Int? = when (clipName) {
         "high_blast" -> R.raw.high_blast
         "high_brown_spot" -> R.raw.high_brown_spot
         "high_healthy" -> R.raw.high_healthy
@@ -87,6 +182,10 @@ class AudioPlayer(context: Context, lifecycleOwner: LifecycleOwner) : AutoClosea
         "medium_tungro" -> R.raw.medium_tungro
         "low" -> R.raw.low
         "not_rice" -> R.raw.not_rice
-        else -> error("No raw audio resource registered for '$clipName'")
+        else -> null
+    }
+
+    private companion object {
+        const val TAG = "AgroLeafAudio"
     }
 }
