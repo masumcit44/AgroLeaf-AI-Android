@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-DATA-004 disease card + guidance view (English). No chemical names or doses. -->
+<resources>
+    <string name="card_section_symptoms">Symptoms to compare with your leaf</string>
+    <string name="card_section_prevention">Safe steps you can take (no chemicals)</string>
+    <string name="card_section_causes">Why it happens</string>
+    <string name="card_section_when_to_call">When to call an expert</string>
+    <string name="card_section_sources">Sources</string>
+
+    <string name="card_severity_none">No disease signs</string>
+    <string name="card_severity_watch">Watch closely</string>
+    <string name="card_severity_act">Act soon</string>
+    <string name="card_severity_unknown">Check with an agriculture officer</string>
+
+    <string name="card_audio_play">Listen in Bangla</string>
+    <string name="card_audio_stop">Stop audio</string>
+    <string name="card_audio_play_cd">Play the spoken Bangla guidance for this result</string>
+    <string name="card_audio_stop_cd">Stop the spoken guidance</string>
+    <string name="card_audio_unavailable">Audio is not available right now. Please read the text below.</string>
+
+    <string name="card_confirm_officer">This is a screening result, not a final diagnosis. Confirm with your local agriculture officer before acting.</string>
+    <string name="card_call_16123">Call 16123</string>
+    <string name="card_call_16123_cd">Call Krishi Call Centre 16123</string>
+    <string name="card_call_no_dialer">No phone app found on this device. Please call 16123 from another phone.</string>
+</resources>

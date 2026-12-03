@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-DATA-004 disease card + guidance view (Bangla). No chemical names or doses. -->
+<resources>
+    <string name="card_section_symptoms">আপনার পাতার সাথে মিলিয়ে দেখুন: লক্ষণ</string>
+    <string name="card_section_prevention">নিরাপদ করণীয় (রাসায়নিক ছাড়া)</string>
+    <string name="card_section_causes">কেন হয়</string>
+    <string name="card_section_when_to_call">কখন বিশেষজ্ঞকে জানাবেন</string>
+    <string name="card_section_sources">তথ্যসূত্র</string>
+
+    <string name="card_severity_none">রোগের লক্ষণ নেই</string>
+    <string name="card_severity_watch">নজর রাখুন</string>
+    <string name="card_severity_act">দ্রুত ব্যবস্থা নিন</string>
+    <string name="card_severity_unknown">কৃষি কর্মকর্তার সাথে যাচাই করুন</string>
+
+    <string name="card_audio_play">বাংলায় শুনুন</string>
+    <string name="card_audio_stop">শোনা বন্ধ করুন</string>
+    <string name="card_audio_play_cd">এই ফলাফলের বাংলা পরামর্শ শুনুন</string>
+    <string name="card_audio_stop_cd">বাংলা পরামর্শ শোনা বন্ধ করুন</string>
+    <string name="card_audio_unavailable">এই মুহূর্তে অডিও পাওয়া যাচ্ছে না। নিচের লেখা পড়ুন।</string>
+
+    <string name="card_confirm_officer">এটি প্রাথমিক পরীক্ষার ফল, চূড়ান্ত রোগনির্ণয় নয়। ব্যবস্থা নেওয়ার আগে স্থানীয় কৃষি কর্মকর্তার সাথে নিশ্চিত হোন।</string>
+    <string name="card_call_16123">কল করুন (১৬১২৩)</string>
+    <string name="card_call_16123_cd">কৃষি কল সেন্টার ১৬১২৩ নম্বরে কল করুন</string>
+    <string name="card_call_no_dialer">এই ডিভাইসে ফোন অ্যাপ পাওয়া যায়নি। অন্য ফোন থেকে ১৬১২৩ নম্বরে কল করুন।</string>
+</resources>
