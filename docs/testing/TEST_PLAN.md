@@ -140,7 +140,14 @@ Test coordinator: **Jahid Hasan** (`jahid-agent`)
 
 | Module | Owner | Reviewer | Unit Tests | Integration Tests | Manual Tests | Edge Cases |
 |---|---|---|---|---|---|---|
-| `APP-TEST-002` | Jahid Hasan (`jahid-agent`) | Tanjil Shaiket (`tanjil-agent`) | — | `E2eFlowTest` | Run on 2 phones | Low memory phone |
+| `APP-TEST-002` | Jahid Hasan (`jahid-agent`) | Tanjil Shaiket (`tanjil-agent`) | `ScanFlowE2eTest` (JVM) | `ScanFlowE2eTest` (instrumented) | Run on 2 phones | Low memory phone |
+
+#### APP-TEST-002 end-to-end verification
+
+- JVM flow: `.\gradlew.bat testDebugUnitTest --tests org.agroleaf.app.e2e.ScanFlowE2eTest`
+- Compose/device flow (uses the bundled real model and Room history): `./gradlew connectedDebugAndroidTest`
+- The instrumented flow covers consent, sample selection, quality/analysis/result, the 16123 action, report-wrong feedback, and clearing history in Settings. It requires a connected Android device or emulator.
+- Compile instrumented tests without a device using `.\gradlew.bat assembleDebugAndroidTest`.
 
 ### 22. `APP-PERF-001` — Device, memory, size, speed test (Day 8–Day 9)
 
