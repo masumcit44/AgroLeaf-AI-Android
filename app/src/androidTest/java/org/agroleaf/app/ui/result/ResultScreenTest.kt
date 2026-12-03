@@ -93,6 +93,7 @@ class ResultScreenTest {
         show(Tier.NOT_RICE, reason = AbstainReason.NOT_RICE)
         rule.onNodeWithTag(TAG_KIND_PREFIX + "not_rice").assertIsDisplayed()
         rule.onNodeWithTag(TAG_CLEARER).performScrollTo().assertIsDisplayed()
+        rule.onNodeWithTag(TAG_CALL).performScrollTo().assertIsDisplayed()
         rule.onNodeWithTag(TAG_DISCLAIMER).performScrollTo().assertIsDisplayed()
     }
 }

@@ -113,7 +113,7 @@ fun ResultScreen(
             ResultKind.HEALTHY -> HealthyHeader(state, language)
             ResultKind.POSSIBLE -> PossibleHeader(state, cards, language, onRetake)
             ResultKind.NOT_SURE -> NotSureHeader(state, onCallHelpline)
-            ResultKind.NOT_RICE -> NotRiceHeader(state, onRetake)
+            ResultKind.NOT_RICE -> NotRiceHeader(state, onRetake, onCallHelpline)
         }
 
         if (onPlayAudio != null) {
@@ -294,7 +294,7 @@ private fun NotSureHeader(state: ResultUiState, onCallHelpline: () -> Boolean) {
 }
 
 @Composable
-private fun NotRiceHeader(state: ResultUiState, onRetake: () -> Unit) {
+private fun NotRiceHeader(state: ResultUiState, onRetake: () -> Unit, onCallHelpline: () -> Boolean) {
     val (title, body) = when (state.abstainReason) {
         AbstainReason.DEAD_LEAF -> R.string.result_dead_leaf_title to R.string.result_dead_leaf_body
         AbstainReason.UNRELATED_CROP -> R.string.result_unrelated_title to R.string.result_unrelated_body
@@ -310,6 +310,8 @@ private fun NotRiceHeader(state: ResultUiState, onRetake: () -> Unit) {
                 .heightIn(min = MIN_TOUCH)
                 .testTag(TAG_CLEARER),
         ) { Text(stringResource(R.string.result_retake)) }
+        // Web ResultView shows "Call 16123" on every tier; NOT_RICE has no disease card carrying one.
+        CallButton(onCallHelpline)
     }
 }
 
