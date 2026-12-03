@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-UI-001 (Home + navigation). বাংলা। Text from reference web/src/i18n/bn.ts where it exists. -->
+<resources>
+    <string name="home_title">আমার ধানগাছ কি সুস্থ?</string>
+    <string name="home_subtitle">৫টি রোগ + সুস্থ পাতা শনাক্তকরণ, ফোনেই, ইন্টারনেট ছাড়াই।</string>
+    <string name="home_take_photo">পাতার ছবি তুলুন</string>
+    <string name="home_pick_gallery">গ্যালারি থেকে নিন</string>
+    <string name="home_take_photo_cd">ধানপাতার ছবি তুলতে ক্যামেরা খুলুন</string>
+    <string name="home_pick_gallery_cd">গ্যালারি থেকে সংরক্ষিত পাতার ছবি নির্বাচন করুন</string>
+    <string name="home_crops_title">ফসল নির্বাচন করুন</string>
+    <string name="home_crop_rice">ধান</string>
+    <string name="home_crop_wheat">গম</string>
+    <string name="home_crop_potato">আলু</string>
+    <string name="home_crop_tomato">টমেটো</string>
+    <string name="home_crop_active">চালু</string>
+    <string name="home_crop_upcoming">শীঘ্রই আসছে</string>
+    <string name="home_crop_upcoming_toast">এই ফসল শীঘ্রই আসছে। এখন শুধু ধান সমর্থিত।</string>
+    <string name="home_safety">এটি পরামর্শ, চূড়ান্ত রোগ নির্ণয় নয় — 16123</string>
+    <string name="home_call_16123_cd">১৬১২৩ কৃষি কল সেন্টারে কল করুন</string>
+    <string name="nav_history">ইতিহাস</string>
+    <string name="nav_about">সম্পর্কে</string>
+    <string name="nav_settings">সেটিংস</string>
+    <string name="nav_back">পেছনে</string>
+    <string name="nav_home">হোম</string>
+    <string name="lang_toggle">English</string>
+    <string name="lang_toggle_cd">ভাষা পরিবর্তন করুন (Switch language to English)</string>
+    <string name="settings_language">ভাষা</string>
+    <string name="lang_bn">বাংলা</string>
+    <string name="lang_en">English</string>
+    <string name="placeholder_coming">এই স্ক্রিনটি তৈরি হচ্ছে।</string>
+    <string name="title_onboarding">স্বাগতম</string>
+    <string name="title_capture_camera">পাতার ছবি তুলুন</string>
+    <string name="title_capture_gallery">গ্যালারি থেকে নিন</string>
+    <string name="title_quality">ছবি যাচাই</string>
+    <string name="title_analysing">বিশ্লেষণ চলছে</string>
+    <string name="title_result">ফলাফল</string>
+    <string name="title_history">ইতিহাস</string>
+    <string name="title_about_model">মডেল সম্পর্কে</string>
+    <string name="title_about">সম্পর্কে</string>
+    <string name="title_feedback">মতামত</string>
+    <string name="title_settings">সেটিংস</string>
+</resources>
