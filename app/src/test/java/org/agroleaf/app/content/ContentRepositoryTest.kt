@@ -45,6 +45,15 @@ class ContentRepositoryTest {
     }
 
     @Test
+    fun coversEveryModelClassAndFallsBackToEnglishForUnknownLanguage() {
+        val repository = AssetContentRepository.parse(cardsText)
+        for (id in org.agroleaf.app.ml.ModelMeta.EXPECTED_CLASSES) {
+            assertNotNull("Missing card for model class $id", repository.card(id, "bn"))
+        }
+        assertEquals(repository.card("blast", "en"), repository.card("blast", "fr"))
+    }
+
+    @Test
     fun returnsNullForUnknownCardIds() {
         val repository = AssetContentRepository.parse(cardsText)
 

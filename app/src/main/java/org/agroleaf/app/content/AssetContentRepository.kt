@@ -17,7 +17,6 @@ class AssetContentRepository private constructor(
     val cardIds: List<String> = cards.keys.toList()
 
     override fun card(classId: String, lang: String): DiseaseCard? {
-        require(lang == "bn" || lang == "en") { "Unsupported disease card language: $lang" }
         val content = cards[classId] ?: return null
         return DiseaseCard(
             id = content.id,
@@ -118,7 +117,7 @@ private data class DiseaseCardAsset(
 
 @Serializable
 private data class LocalizedText(val bn: String, val en: String) {
-    fun forLanguage(lang: String): String = if (lang == "bn") bn else en
+    fun forLanguage(lang: String): String = if (lang.startsWith("bn")) bn else en
 }
 
 @Serializable

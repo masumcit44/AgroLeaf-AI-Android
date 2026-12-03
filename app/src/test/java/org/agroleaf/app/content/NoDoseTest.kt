@@ -11,10 +11,11 @@ class NoDoseTest {
     fun bundledCardsAndStringResourcesContainNoBannedTermsOrDoses() {
         val cardFile = File("src/main/assets/content/diseases.json")
         val stringFiles = File("src/main/res").walkTopDown()
-            .filter { it.isFile && it.name.matches(Regex("""strings_.*\.xml""")) }
+            .filter { it.isFile && it.name.matches(Regex("""strings(_.*)?\.xml""")) }
             .toList()
 
         assertTrue("Disease card asset is missing", cardFile.isFile)
+        assertTrue("strings.xml must be scanned", stringFiles.any { it.name == "strings.xml" })
         val files = listOf(cardFile) + stringFiles
         val violations = files.flatMap { file ->
             bannedPatterns.mapNotNull { pattern ->
