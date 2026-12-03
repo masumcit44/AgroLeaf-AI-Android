@@ -13,7 +13,7 @@
     <string name="aboutmodel_tier_high">উচ্চ: প্রথম উত্তরে অন্তত %1$s নিশ্চয়তা (সুস্থ পাতার জন্য %2$s)। রোগের নাম দেখানো হয়।</string>
     <string name="aboutmodel_tier_medium">মাঝারি: অন্তত %1$s নিশ্চয়তা। প্রথম দুটি উত্তর দেখানো হয় এবং আরেকটি ছবি তুলতে বলা হয়।</string>
     <string name="aboutmodel_tier_low">নিশ্চিত নই: এর কম হলে অ্যাপ আন্দাজ না করে \"আমি নিশ্চিত নই\" বলে।</string>
-    <string name="aboutmodel_tier_not_rice">ধান নয়: \"ধানপাতা নয়\" যাচাই সাড়া দিয়েছে। কোনো রোগ দেখানো হয় না।</string>
+    <string name="aboutmodel_tier_not_rice">ধান নয়: \"ধানপাতা নয়\" যাচাইয়ে ছবিটি ধানপাতা নয় বলে ধরা পড়েছে। কোনো রোগ দেখানো হয় না।</string>
     <string name="aboutmodel_tiers_measured">অভ্যন্তরীণ টেস্টে প্রতিটি স্তরের ফল:</string>
     <string name="aboutmodel_tier_name_high">উচ্চ</string>
     <string name="aboutmodel_tier_name_medium">মাঝারি</string>

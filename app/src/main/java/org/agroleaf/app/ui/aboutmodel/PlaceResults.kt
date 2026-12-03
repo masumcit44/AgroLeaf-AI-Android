@@ -16,7 +16,7 @@ object PlaceResults {
     // RiceLeafDisease-BD5 v2: detached leaves on white paper, photographed indoors (Savar).
     private val BD5 = Bilingual(
         en = "BD5 external test, Savar (detached leaves on white paper)",
-        bn = "BD5 বাইরের টেস্ট, সাভার (সাদা কাগজে ছেঁড়া পাতা)",
+        bn = "BD5 বাইরের টেস্ট, সাভার (সাদা কাগজে রাখা ছিঁড়ে আনা পাতা)",
     )
 
     // Mendeley hx6f852hw4, 4 in-scope classes (healthy, blast, brown_spot, sheath_blight).
@@ -40,7 +40,7 @@ object PlaceResults {
         testSet = BD5, n = 2_671, cardPlace = "Savar", cardMetric = "\"High\" tier", cardValueIndex = 0,
     )
     val SAVAR_HIGH_ACCURACY = PlaceMetric(
-        Bilingual("Accuracy of those \"high\" answers", "সেই \"উচ্চ\" উত্তরের নির্ভুলতা"), 0.377, isPercent = true,
+        Bilingual("Accuracy of those \"high\" answers (n = all photos tested)", "সেই \"উচ্চ\" উত্তরের নির্ভুলতা (n = যাচাই করা সব ছবি)"), 0.377, isPercent = true,
         testSet = BD5, n = 2_671, cardPlace = "Savar", cardMetric = "\"High\" tier", cardValueIndex = 1,
     )
 
@@ -57,7 +57,7 @@ object PlaceResults {
         testSet = SP_IN_SCOPE, n = 1_000, cardPlace = "Sirajganj + Pabna", cardMetric = "\"High\" tier", cardValueIndex = 0,
     )
     val SP_HIGH_ACCURACY = PlaceMetric(
-        Bilingual("Accuracy of those \"high\" answers", "সেই \"উচ্চ\" উত্তরের নির্ভুলতা"), 0.282, isPercent = true,
+        Bilingual("Accuracy of those \"high\" answers (n = all photos tested)", "সেই \"উচ্চ\" উত্তরের নির্ভুলতা (n = যাচাই করা সব ছবি)"), 0.282, isPercent = true,
         testSet = SP_IN_SCOPE, n = 1_000, cardPlace = "Sirajganj + Pabna", cardMetric = "\"High\" tier", cardValueIndex = 1,
     )
     val SP_UNKNOWN_SAFE = PlaceMetric(

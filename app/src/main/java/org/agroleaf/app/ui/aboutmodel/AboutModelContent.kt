@@ -108,15 +108,17 @@ data class AboutModelContent(
                     ),
                     inTraining = Bilingual("Same sources were used in training", "একই উৎসের অন্য ছবি দিয়ে শেখানো"),
                     metrics = listOf(
-                        DisplayMetric(Bilingual("Macro-F1, 6 rice classes", "ম্যাক্রো-F1, ধানের ৬টি শ্রেণি"),
+                        DisplayMetric(Bilingual("Macro-F1, 6 rice classes, not-rice check off", "ম্যাক্রো-F1, ধানের ৬টি শ্রেণি, \"ধান নয়\" যাচাই বন্ধ"),
                             notRice.dbl("macroF1SixClassBase"), false, INTERNAL_RICE, testN),
+                        DisplayMetric(Bilingual("Macro-F1, 6 rice classes, not-rice check on", "ম্যাক্রো-F1, ধানের ৬টি শ্রেণি, \"ধান নয়\" যাচাই চালু"),
+                            notRice.dbl("macroF1SixClassWithGate"), false, INTERNAL_RICE, testN),
                     ),
                     note = Bilingual("Results per source are not published.", "উৎস অনুযায়ী আলাদা ফল প্রকাশিত নয়।"),
                     isWeakness = false,
                 ),
                 PlaceSection(
                     place = Bilingual("Savar", "সাভার"),
-                    source = Bilingual("RiceLeafDisease-BD5 v2: detached leaves on white paper, indoors", "RiceLeafDisease-BD5 v2: সাদা কাগজে ছেঁড়া পাতা, ঘরের ভেতরে"),
+                    source = Bilingual("RiceLeafDisease-BD5 v2: detached leaves on white paper, indoors", "RiceLeafDisease-BD5 v2: সাদা কাগজে রাখা ছিঁড়ে আনা পাতা, ঘরের ভেতরে"),
                     inTraining = Bilingual("Not used to train the disease model", "রোগ শনাক্তের মডেল এতে শেখানো হয়নি"),
                     metrics = listOf(PlaceResults.SAVAR_MACRO_F1, PlaceResults.SAVAR_HIGH_SHARE, PlaceResults.SAVAR_HIGH_ACCURACY)
                         .map { it.toDisplay() } +
@@ -181,6 +183,10 @@ data class AboutModelContent(
             Bilingual(
                 "Outside the training sources we have measured results only for Savar and Sirajganj + Pabna.",
                 "শেখানোর উৎসের বাইরে শুধু সাভার এবং সিরাজগঞ্জ + পাবনার ফল মাপা হয়েছে।",
+            ),
+            Bilingual(
+                "Some leaves of other crops get past the not-rice check.",
+                "অন্য ফসলের কিছু পাতা \"ধান নয়\" যাচাই পার হয়ে যায়।",
             ),
             Bilingual(
                 "It never gives pesticide names or doses.",

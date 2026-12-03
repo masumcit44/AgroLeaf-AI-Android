@@ -64,8 +64,8 @@ class AboutModelContentTest {
         assertEquals(401, savar.metrics.last().n)
 
         val pooled = content.places.first()
-        assertEquals(0.894, pooled.metrics.single().value, 0.0005)
-        assertEquals(1901, pooled.metrics.single().n)
+        assertEquals(listOf(0.894, 0.893), pooled.metrics.map { Math.round(it.value * 1000) / 1000.0 })
+        assertTrue(pooled.metrics.all { it.n == 1901 })
     }
 
     @Test
