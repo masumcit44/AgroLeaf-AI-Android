@@ -97,7 +97,6 @@ open class PhotoHolderViewModel<T : Any>(
 
     override fun onCleared() {
         clear()
-        super.onCleared()
     }
 
     companion object {

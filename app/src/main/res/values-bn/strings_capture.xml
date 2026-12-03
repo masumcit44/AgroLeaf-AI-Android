@@ -4,9 +4,7 @@
     <string name="capture_title">ধানপাতা স্ক্যান করুন</string>
     <string name="capture_back">ফিরে যান</string>
     <string name="capture_take_photo">ছবি তুলুন</string>
-    <string name="capture_camera_btn">ক্যামেরা দিয়ে তুলুন</string>
     <string name="capture_gallery_btn">গ্যালারি থেকে নিন</string>
-    <string name="capture_gallery_btn_desc">সংরক্ষিত ছবি নির্বাচন করুন</string>
     <string name="capture_framing_hint">একটি পাতা দিয়ে ফ্রেম ভরে দিন, ভালো আলোতে তুলুন এবং ক্যামেরা স্থির রাখুন।</string>
     <string name="capture_framing_overlay">পাতা রাখার নির্দেশক ফ্রেম</string>
     <string name="capture_camera_preview">ক্যামেরা প্রিভিউ</string>
@@ -20,7 +18,6 @@
     <string name="capture_no_camera">এই ফোনে কোনো ক্যামেরা পাওয়া যায়নি। গ্যালারি থেকে ছবি নির্বাচন করুন।</string>
     <string name="capture_err_invalid_format">শুধুমাত্র JPG, PNG বা WebP ফরম্যাটের ছবি আপলোড করুন।</string>
     <string name="capture_err_file_too_large">ছবির আকার ১০ মেগাবাইট (10 MB)-এর চেয়ে বেশি হতে পারবে না।</string>
-    <string name="capture_err_load_failed">ছবিটি প্রসেস করা সম্ভব হয়নি। অনুগ্রহ করে অন্য ছবি নির্বাচন করুন।</string>
     <string name="capture_sample_heading">নমুনা ছবি দিয়ে চেষ্টা করুন</string>
     <string name="capture_sample_credit">নমুনা ছবি: RiceLeafDiseaseBD v3 (CC BY 4.0) ও BanglaRiceLeaf (CC0 1.0)।</string>
     <string name="capture_sample_cd">নমুনা পাতার ছবি: %1$s</string>

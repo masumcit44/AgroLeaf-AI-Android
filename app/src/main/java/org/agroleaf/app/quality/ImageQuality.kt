@@ -1,6 +1,7 @@
 package org.agroleaf.app.quality
 
 import android.graphics.Bitmap
+import androidx.core.graphics.scale
 import kotlin.math.floor
 import kotlin.math.roundToInt
 
@@ -62,7 +63,7 @@ object ImageQuality {
     /** Assess an Android bitmap (downscaled first, like the web canvas path). Call off the main thread. */
     fun assess(bitmap: Bitmap): QualityReport {
         val (w, h) = evalSize(bitmap.width, bitmap.height)
-        val scaled = if (w == bitmap.width && h == bitmap.height) bitmap else Bitmap.createScaledBitmap(bitmap, w, h, true)
+        val scaled = if (w == bitmap.width && h == bitmap.height) bitmap else bitmap.scale(w, h, filter = true)
         val pixels = IntArray(w * h)
         scaled.getPixels(pixels, 0, w, 0, 0, w, h)
         if (scaled !== bitmap) scaled.recycle()
