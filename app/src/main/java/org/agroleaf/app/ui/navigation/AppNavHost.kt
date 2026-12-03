@@ -53,6 +53,11 @@ import kotlinx.coroutines.withContext
 import org.agroleaf.app.R
 import org.agroleaf.app.quality.ImageQuality
 import org.agroleaf.app.quality.QualityReport
+import org.agroleaf.app.ui.feedback.FeedbackScreen
+import org.agroleaf.app.ui.history.HistoryDetailScreen
+import org.agroleaf.app.ui.history.HistoryScreen
+import org.agroleaf.app.ui.history.parseScanId
+import org.agroleaf.app.ui.history.rememberHistoryRepository
 import org.agroleaf.app.ui.home.HomeScreen
 import org.agroleaf.app.ui.language.AppLanguage
 import org.agroleaf.app.ui.language.InMemoryLanguageStore
@@ -188,13 +193,28 @@ fun AppNavHost(
                 modifier = Modifier.testTag("screen_${Routes.RESULT}"),
             )
         }
+        // APP-FB-001: history list, detail (report wrong / delete) and CSV export.
         composable(Routes.HISTORY) {
-            PlaceholderScreen(R.string.title_history, Routes.HISTORY, onBack = back) {
-                PlaceholderLink(R.string.title_result) { go(Routes.RESULT) }
-            }
+            HistoryScreen(
+                repository = rememberHistoryRepository(),
+                onOpen = { go(Routes.historyDetail(it)) },
+                onBack = back,
+            )
+        }
+        composable(
+            Routes.HISTORY_DETAIL,
+            arguments = listOf(navArgument(Routes.ARG_SCAN_ID) { type = NavType.StringType }),
+        ) { entry ->
+            HistoryDetailScreen(
+                repository = rememberHistoryRepository(),
+                scanId = parseScanId(entry.arguments?.getString(Routes.ARG_SCAN_ID)),
+                onReportWrong = { go(Routes.feedback(it)) },
+                onDeleted = back,
+                onBack = back,
+            )
         }
         composable(Routes.ABOUT_MODEL) {
-            PlaceholderScreen(R.string.title_about_model, Routes.ABOUT_MODEL, onBack = back)
+            org.agroleaf.app.ui.aboutmodel.AboutModelRoute(language = language, onBack = back)
         }
         composable(Routes.ABOUT) {
             PlaceholderScreen(R.string.title_about, Routes.ABOUT, onBack = back) {
@@ -202,10 +222,17 @@ fun AppNavHost(
                 PlaceholderLink(R.string.title_onboarding) { go(Routes.ONBOARDING) }
             }
         }
-        composable(Routes.FEEDBACK) {
-            PlaceholderScreen(R.string.title_feedback, Routes.FEEDBACK, onBack = back) {
-                PlaceholderLink(R.string.nav_home, home)
-            }
+        // APP-FB-001: "what was it really?" for one saved scan (route arg = history record id).
+        composable(
+            Routes.FEEDBACK,
+            arguments = listOf(navArgument(Routes.ARG_SCAN_ID) { type = NavType.StringType }),
+        ) { entry ->
+            FeedbackScreen(
+                repository = rememberHistoryRepository(),
+                scanId = parseScanId(entry.arguments?.getString(Routes.ARG_SCAN_ID)),
+                onDone = back,
+                onBack = back,
+            )
         }
         composable(Routes.SETTINGS) {
             SettingsScreen(language = language, onLanguageChange = onLanguageChange, onBack = back)
