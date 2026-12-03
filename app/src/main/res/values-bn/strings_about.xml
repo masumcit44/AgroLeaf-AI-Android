@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-UI-004 About, Disclaimer, Privacy, Credits. Bangla (dataset/library credits are not translated). -->
+<resources>
+    <string name="about_tagline">ইন্টারনেট ছাড়াই ফোনে ধানের পাতার রোগ স্ক্রিনিং।</string>
+    <string name="about_version">সংস্করণ %1$s</string>
+    <string name="about_team">AgroLeaf AI দল কর্তৃক তৈরি।</string>
+
+    <string name="disclaimer_title">সতর্কবার্তা</string>
+    <string name="disclaimer_1">এটি প্রাথমিক স্ক্রিনিং, চূড়ান্ত রোগ নির্ণয় নয়।</string>
+    <string name="disclaimer_2">এআই ভুল করতে পারে, বিশেষ করে অস্পষ্ট ছবিতে বা যে রোগ এটি শেখেনি তাতে।</string>
+    <string name="disclaimer_3">মাঠপর্যায়ে নিশ্চিত হতে নিকটস্থ কৃষি কর্মকর্তার পরামর্শ নিন অথবা কৃষি কল সেন্টার ১৬১২৩ নম্বরে যোগাযোগ করুন।</string>
+    <string name="disclaimer_4">অ্যাপটি কখনো কোনো রাসায়নিক পণ্য বা প্রয়োগের পরিমাণ সুপারিশ করে না।</string>
+
+    <string name="privacy_title">গোপনীয়তা</string>
+    <string name="privacy_1">সম্পূর্ণ অফলাইনে কাজ করে। অ্যাপটির ইন্টারনেট অনুমতি নেই এবং কোথাও কিছু পাঠায় না।</string>
+    <string name="privacy_2">আপনার পাতার ছবি এই ফোনেই যাচাই হয় এবং ফোনের বাইরে কখনো যায় না।</string>
+    <string name="privacy_3">কোনো অ্যাকাউন্ট, সাইন-ইন, বিজ্ঞাপন বা ট্র্যাকিং নেই।</string>
+    <string name="privacy_4">অ্যাপটি আপনার অবস্থান (লোকেশন) ব্যবহার করে না। ক্যামেরা শুধু পাতার ছবি তুলতে ব্যবহৃত হয়।</string>
+    <string name="privacy_5">স্ক্যানের ইতিহাস (ছোট ছবি, ফলাফল ও সময়) শুধু এই ফোনে থাকে এবং ফোনের ব্যাকআপে যায় না।</string>
+    <string name="privacy_6">সেটিংস থেকে যেকোনো সময় সব ইতিহাস মুছে ফেলতে পারেন।</string>
+    <string name="privacy_7">বাংলাদেশ ব্যক্তিগত উপাত্ত সুরক্ষা অধ্যাদেশ ২০২৫: অ্যাপটি কোনো ব্যক্তিগত তথ্য সংগ্রহ, প্রেরণ বা শেয়ার করে না।</string>
+
+    <string name="credits_title">কৃতজ্ঞতা</string>
+    <string name="credit_voice">বাংলা ভয়েস ক্লিপ: Microsoft Edge নিউরাল টেক্সট-টু-স্পিচ (bn-BD-NabanitaNeural) দিয়ে আগেই তৈরি।</string>
+    <string name="credit_content">রোগ বিষয়ক নির্দেশনা BRRI, DAE ও IRRI-এর প্রকাশনা অনুসরণে।</string>
+</resources>

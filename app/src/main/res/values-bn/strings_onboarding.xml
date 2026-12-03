@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-UI-004 first-run onboarding + consent. Bangla. -->
+<resources>
+    <string name="onb_step">ধাপ %1$d / %2$d</string>
+    <string name="onb_what_title">AgroLeaf AI কী করে</string>
+    <string name="onb_what_1">ধানের একটি পাতার ছবি তুলুন। অ্যাপটি ধানের পাতার ৫টি সাধারণ রোগ অথবা সুস্থ পাতা যাচাই করে।</string>
+    <string name="onb_what_2">ইন্টারনেট ছাড়াই কাজ করে: এআই আপনার ফোনেই চলে, ছবি ফোনের বাইরে যায় না।</string>
+    <string name="onb_what_3">আপনি সম্ভাব্য সমস্যা, অ্যাপটি কতটা নিশ্চিত এবং এরপর কী করবেন তা জানতে পারবেন।</string>
+    <string name="onb_photo_title">ভালো ছবি কীভাবে তুলবেন</string>
+    <string name="onb_photo_1">আক্রান্ত পাতার কাছে যান, যেন পাতাটি ছবির বেশিরভাগ জায়গা জুড়ে থাকে।</string>
+    <string name="onb_photo_2">দিনের ভালো আলো ব্যবহার করুন। গাঢ় ছায়া ও কড়া সরাসরি রোদ এড়িয়ে চলুন।</string>
+    <string name="onb_photo_3">প্রতি ছবিতে একটি পরিষ্কার পাতা। ফোন স্থির রাখুন যেন ছবি ঝাপসা না হয়।</string>
+    <string name="onb_photo_4">অ্যাপ নিশ্চিত না হলে আরও পরিষ্কার ছবি চাইবে।</string>
+    <string name="onb_safety_title">নিরাপত্তা আগে</string>
+    <string name="onb_safety_1">এটি প্রাথমিক স্ক্রিনিং, চূড়ান্ত রোগ নির্ণয় নয়।</string>
+    <string name="onb_safety_2">চিকিৎসায় টাকা খরচের আগে নিকটস্থ কৃষি কর্মকর্তার পরামর্শ নিন অথবা কৃষি কল সেন্টার ১৬১২৩ নম্বরে কল করুন।</string>
+    <string name="onb_safety_3">অ্যাপটি কখনো কোনো রাসায়নিক পণ্যের নাম বা প্রয়োগের পরিমাণ বলে না।</string>
+    <string name="onb_consent">আমি বুঝেছি এটি প্রাথমিক স্ক্রিনিং সহায়তা, চূড়ান্ত রোগ নির্ণয় নয়; আমি বিশেষজ্ঞ বা ১৬১২৩ নম্বরে নিশ্চিত হব।</string>
+    <string name="onb_consent_cd">অ্যাপটি চূড়ান্ত রোগ নির্ণয় নয়, তা বুঝেছেন নিশ্চিত করতে টিক দিন</string>
+    <string name="onb_next">পরবর্তী</string>
+    <string name="onb_back">পেছনে</string>
+    <string name="onb_accept">শুরু করুন</string>
+</resources>

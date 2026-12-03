@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-UI-004 first-run onboarding + consent. English. -->
+<resources>
+    <string name="onb_step">Step %1$d of %2$d</string>
+    <string name="onb_what_title">What AgroLeaf AI does</string>
+    <string name="onb_what_1">Take one photo of a rice leaf. The app checks it for 5 common rice leaf diseases or a healthy leaf.</string>
+    <string name="onb_what_2">It works without internet: the AI runs on your phone and the photo never leaves it.</string>
+    <string name="onb_what_3">You get the likely problem, how sure the app is, and what to do next.</string>
+    <string name="onb_photo_title">How to take a good photo</string>
+    <string name="onb_photo_1">Get close to the affected leaf so it fills most of the photo.</string>
+    <string name="onb_photo_2">Use good daylight. Avoid dark shade and harsh direct sun.</string>
+    <string name="onb_photo_3">One clear leaf per photo. Hold the phone steady so it is not blurry.</string>
+    <string name="onb_photo_4">If the app is not sure, it will ask for a clearer photo.</string>
+    <string name="onb_safety_title">Safety first</string>
+    <string name="onb_safety_1">This is a preliminary screening, not a final diagnosis.</string>
+    <string name="onb_safety_2">Before spending money on treatment, ask your local agriculture officer or call Krishi Call Center 16123.</string>
+    <string name="onb_safety_3">The app never names chemical products or amounts to apply.</string>
+    <string name="onb_consent">I understand this is a screening aid, not a final diagnosis, and I will confirm with an expert or 16123.</string>
+    <string name="onb_consent_cd">Tick to confirm you understand the app is a screening aid, not a final diagnosis</string>
+    <string name="onb_next">Next</string>
+    <string name="onb_back">Back</string>
+    <string name="onb_accept">Start</string>
+</resources>
