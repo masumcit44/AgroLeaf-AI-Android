@@ -193,16 +193,39 @@ fun AppNavHost(
                 onBack = back,
             )
         }
+        // APP-UI-002: classify the held photo off the main thread, then the result (once).
         composable(Routes.ANALYSING) {
-            PlaceholderScreen(R.string.title_analysing, Routes.ANALYSING, onBack = back) {
-                PlaceholderLink(R.string.title_result) { go(Routes.RESULT) }
-            }
+            val analysis = org.agroleaf.app.ui.result.rememberScanAnalysisViewModel()
+            val photo by photoHolder.photo.collectAsState()
+            org.agroleaf.app.ui.result.AnalysingRoute(
+                photo = photo,
+                analysis = analysis,
+                onDone = {
+                    navController.navigate(Routes.RESULT) {
+                        popUpTo(Routes.ANALYSING) { inclusive = true }
+                        launchSingleTop = true
+                    }
+                },
+                onRetake = { analysis.clear(); org.agroleaf.app.ui.result.retakePhoto(navController) },
+                onHome = { analysis.clear(); home() },
+                modifier = Modifier.testTag("screen_${Routes.ANALYSING}"),
+            )
         }
+        // APP-UI-002: confidence-aware result (HIGH / MEDIUM / LOW / NOT_RICE), saved to history once.
         composable(Routes.RESULT) {
-            PlaceholderScreen(R.string.title_result, Routes.RESULT, onBack = back) {
-                PlaceholderLink(R.string.title_feedback) { go(Routes.FEEDBACK) }
-                PlaceholderLink(R.string.nav_home, home)
-            }
+            val container = org.agroleaf.app.ui.result.rememberAppContainer()
+            val analysis = org.agroleaf.app.ui.result.rememberScanAnalysisViewModel(container)
+            val photo by photoHolder.photo.collectAsState()
+            org.agroleaf.app.ui.result.ResultRoute(
+                photo = photo,
+                analysis = analysis,
+                contentRepository = container.contentRepository,
+                language = language.tag,
+                onRetake = { analysis.clear(); org.agroleaf.app.ui.result.retakePhoto(navController) },
+                onHome = { analysis.clear(); home() },
+                onReportWrong = { scanId -> go(Routes.feedback(scanId)) },
+                modifier = Modifier.testTag("screen_${Routes.RESULT}"),
+            )
         }
         // APP-FB-001: history list, detail (report wrong / delete) and CSV export.
         composable(Routes.HISTORY) {
