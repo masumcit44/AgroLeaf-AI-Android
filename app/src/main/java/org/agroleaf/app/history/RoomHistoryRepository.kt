@@ -45,16 +45,13 @@ class RoomHistoryRepository(
 
     /** Deletes one record and its thumbnail. Returns false if no such record. */
     suspend fun delete(id: Long): Boolean = writeLock.withLock {
-        val row = dao.getById(id) ?: return@withLock false
-        dao.deleteById(id)
+        val row = dao.deleteAndGet(id) ?: return@withLock false
         row.thumbnailPath?.let(deleteThumbnail)
         true
     }
 
     override suspend fun deleteAll() = writeLock.withLock {
-        val paths = dao.allThumbnailPaths()
-        dao.deleteAll()
-        paths.forEach(deleteThumbnail)
+        dao.deleteAllReturningThumbnails().forEach(deleteThumbnail)
     }
 
     /** APP-FB-001 hook: null label/note clears the feedback. */
@@ -62,13 +59,10 @@ class RoomHistoryRepository(
         dao.setFeedback(id, label, note, timestampMs) > 0
 
     private suspend fun insertAndPrune(entity: ScanRecordEntity): Long = writeLock.withLock {
-        val id = dao.insert(entity.copy(id = 0L))
-        val overflow = dao.overflow(keep)
-        if (overflow.isNotEmpty()) {
-            dao.deleteByIds(overflow.map { it.id })
-            overflow.forEach { row -> row.thumbnailPath?.let(deleteThumbnail) }
-        }
-        id
+        // Insert + prune commit together (DAO @Transaction); files are removed only after commit.
+        val result = dao.insertAndPrune(entity.copy(id = 0L), keep)
+        result.prunedThumbnails.forEach(deleteThumbnail)
+        result.id
     }
 
     companion object {

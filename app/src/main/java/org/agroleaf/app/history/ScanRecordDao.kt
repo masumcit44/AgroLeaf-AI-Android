@@ -3,6 +3,7 @@ package org.agroleaf.app.history
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.Transaction
 import kotlinx.coroutines.flow.Flow
 
 /** Newest first everywhere: timestamp descending, id descending as tie-break. */
@@ -47,4 +48,36 @@ interface ScanRecordDao {
             "feedback_timestamp_ms = :timestampMs WHERE id = :id",
     )
     suspend fun setFeedback(id: Long, label: String?, note: String?, timestampMs: Long?): Int
+
+    /**
+     * Inserts [record] and drops everything beyond the newest [keep] rows in ONE transaction, so
+     * the table never stays above [keep] rows. Returns the new id and the pruned rows' thumbnail
+     * paths (the caller deletes those files after the commit).
+     */
+    @Transaction
+    suspend fun insertAndPrune(record: ScanRecordEntity, keep: Int): InsertResult {
+        val id = insert(record)
+        val overflow = overflow(keep)
+        if (overflow.isNotEmpty()) deleteByIds(overflow.map { it.id })
+        return InsertResult(id, overflow.mapNotNull { it.thumbnailPath })
+    }
+
+    /** Deletes one row atomically; returns the deleted row (for its thumbnail) or null. */
+    @Transaction
+    suspend fun deleteAndGet(id: Long): ScanRecordEntity? {
+        val row = getById(id) ?: return null
+        deleteById(id)
+        return row
+    }
+
+    /** Clears the table atomically; returns the thumbnail paths of the deleted rows. */
+    @Transaction
+    suspend fun deleteAllReturningThumbnails(): List<String> {
+        val paths = allThumbnailPaths()
+        deleteAll()
+        return paths
+    }
 }
+
+/** Result of [ScanRecordDao.insertAndPrune]. */
+data class InsertResult(val id: Long, val prunedThumbnails: List<String>)

@@ -87,4 +87,17 @@ class ScanRecordDaoTest {
         assertEquals(listOf(4L, 3L, 2L), repo.observeAll().first().map { it.timestampMs })
         assertEquals(listOf("t0.jpg", "t1.jpg"), deleted.sorted())
     }
+
+    @Test
+    fun insertAndPrune_isAtomic_andReturnsPrunedThumbnails() = runBlocking {
+        dao.insert(row(1L, "old.jpg"))
+        dao.insert(row(2L, null))
+        val result = dao.insertAndPrune(row(3L, "new.jpg"), keep = 1)
+
+        assertEquals(1, dao.count())
+        assertEquals(result.id, dao.observeAll().first().single().id)
+        assertEquals(listOf("old.jpg"), result.prunedThumbnails)
+        assertEquals(listOf("new.jpg"), dao.deleteAllReturningThumbnails())
+        assertEquals(0, dao.count())
+    }
 }
