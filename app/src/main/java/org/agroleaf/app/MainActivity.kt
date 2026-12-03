@@ -14,7 +14,10 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         val languageStore = languageStore()
         setContent {
-            AgroLeafRoot(languageStore = languageStore)
+            AgroLeafRoot(
+                languageStore = languageStore,
+                imageSource = (application as AgroLeafApp).container.imageSource,
+            )
         }
     }
 }

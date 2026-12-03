@@ -9,6 +9,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.agroleaf.app.ui.language.InMemoryLanguageStore
+import org.agroleaf.app.core.fakes.FakeImageSource
 import org.agroleaf.app.ui.navigation.AgroLeafRoot
 import org.agroleaf.app.ui.navigation.CaptureSource
 import org.agroleaf.app.ui.navigation.Routes
@@ -53,7 +54,7 @@ class HomeScreenTest {
 
     @Test
     fun homeToCaptureRoute() {
-        compose.setContent { AgroLeafRoot(languageStore = InMemoryLanguageStore()) }
+        compose.setContent { AgroLeafRoot(languageStore = InMemoryLanguageStore(), imageSource = FakeImageSource()) }
         compose.onNodeWithTag("home_take_photo").performClick()
         compose.onNodeWithTag("screen_${Routes.capture(CaptureSource.CAMERA)}").assertIsDisplayed()
     }

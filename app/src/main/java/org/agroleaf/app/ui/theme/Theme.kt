@@ -43,8 +43,9 @@ private val LightColors = lightColorScheme(
 /**
  * Bangla font: Android 7+ (our minSdk 24) ships Noto Sans Bengali as the system fallback for
  * Bengali script, so FontFamily.Default renders Bangla correctly without bundling a font
- * (keeps the APK small). Line height is a little taller than Material's default because
- * Bengali vowel signs sit above and below the line.
+ * (keeps the APK small). A bundled Noto Sans Bengali / Hind Siliguri font was considered but
+ * needs a download (pending approval); until then the system font is used. Line height is a
+ * little taller than Material's default because Bengali vowel signs sit above and below the line.
  */
 val AppFontFamily: FontFamily = FontFamily.Default
 

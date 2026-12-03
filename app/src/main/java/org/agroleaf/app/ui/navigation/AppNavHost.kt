@@ -19,6 +19,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -40,6 +41,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import androidx.lifecycle.viewmodel.compose.viewModel
+import org.agroleaf.app.core.contracts.ImageSource
+import org.agroleaf.app.core.fakes.FakeImageSource
+import org.agroleaf.app.ui.capture.CaptureScreen
+import org.agroleaf.app.ui.common.states.ErrorView
+import org.agroleaf.app.ui.common.states.LoadingView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -61,7 +68,9 @@ import org.agroleaf.app.ui.theme.AgroLeafTheme
 @Composable
 fun AgroLeafRoot(
     languageStore: LanguageStore,
-    capturedPhoto: CapturedPhoto = remember { CapturedPhoto() },
+    imageSource: ImageSource,
+    // Called outside the NavHost, so this is scoped to the activity's ViewModelStore.
+    photoHolder: CapturedPhotoViewModel = viewModel(),
     navController: NavHostController = rememberNavController(),
 ) {
     val language by languageStore.language.collectAsState(initial = null)
@@ -80,7 +89,8 @@ fun AgroLeafRoot(
                     navController = navController,
                     language = current,
                     onLanguageChange = setLanguage,
-                    capturedPhoto = capturedPhoto,
+                    imageSource = imageSource,
+                    photoHolder = photoHolder,
                     modifier = Modifier.padding(insets),
                 )
             }
@@ -97,57 +107,67 @@ fun AppNavHost(
     navController: NavHostController,
     language: AppLanguage,
     onLanguageChange: (AppLanguage) -> Unit,
-    capturedPhoto: CapturedPhoto,
+    imageSource: ImageSource,
+    photoHolder: CapturedPhotoViewModel,
     modifier: Modifier = Modifier,
 ) {
     val back: () -> Unit = { navController.popBackStack() }
+    val go: (String) -> Unit = { navController.navigateSingleTop(it) }
+    val home: () -> Unit = { navController.navigateHome() }
+    // Returning Home ends the current diagnosis: drop the photo.
+    LaunchedEffect(navController, photoHolder) {
+        navController.currentBackStackEntryFlow.collect { photoHolder.onDestinationChanged(it.destination.route) }
+    }
     NavHost(navController = navController, startDestination = Routes.START, modifier = modifier) {
         composable(Routes.ONBOARDING) {
             PlaceholderScreen(R.string.title_onboarding, Routes.ONBOARDING, onBack = back)
         }
         composable(Routes.HOME) {
             HomeScreen(
-                onTakePhoto = { navController.navigate(Routes.capture(CaptureSource.CAMERA)) },
-                onPickGallery = { navController.navigate(Routes.capture(CaptureSource.GALLERY)) },
-                onHistory = { navController.navigate(Routes.HISTORY) },
-                onAbout = { navController.navigate(Routes.ABOUT) },
-                onSettings = { navController.navigate(Routes.SETTINGS) },
+                onTakePhoto = { go(Routes.capture(CaptureSource.CAMERA)) },
+                onPickGallery = { go(Routes.capture(CaptureSource.GALLERY)) },
+                onHistory = { go(Routes.HISTORY) },
+                onAbout = { go(Routes.ABOUT) },
+                onSettings = { go(Routes.SETTINGS) },
                 onToggleLanguage = { onLanguageChange(language.toggled()) },
             )
         }
-        // CAM-001 owns this destination: camera preview or gallery picker, then
-        // capturedPhoto.set(bitmap) and navigate(Routes.QUALITY).
+        // Camera / gallery / samples (CAM-001), decode via imageSource, then the quality check.
         composable(
             Routes.CAPTURE,
             arguments = listOf(navArgument(Routes.ARG_SOURCE) { type = NavType.StringType }),
         ) { entry ->
             val source = CaptureSource.fromRouteValue(entry.arguments?.getString(Routes.ARG_SOURCE))
-            val title = if (source == CaptureSource.CAMERA) R.string.title_capture_camera else R.string.title_capture_gallery
-            PlaceholderScreen(title, Routes.capture(source), onBack = back) {
-                PlaceholderLink(R.string.title_quality) { navController.navigate(Routes.QUALITY) }
-            }
+            CaptureRoute(
+                source = source,
+                imageSource = imageSource,
+                photoHolder = photoHolder,
+                onLoaded = { go(Routes.QUALITY) },
+                onBack = back,
+            )
         }
         composable(Routes.QUALITY) {
             QualityRoute(
-                capturedPhoto = capturedPhoto,
+                photoHolder = photoHolder,
                 onRetake = back,
-                onContinue = { navController.navigate(Routes.ANALYSING) },
+                onContinue = { go(Routes.ANALYSING) },
                 onBack = back,
             )
         }
         composable(Routes.ANALYSING) {
             PlaceholderScreen(R.string.title_analysing, Routes.ANALYSING, onBack = back) {
-                PlaceholderLink(R.string.title_result) { navController.navigate(Routes.RESULT) }
+                PlaceholderLink(R.string.title_result) { go(Routes.RESULT) }
             }
         }
         composable(Routes.RESULT) {
             PlaceholderScreen(R.string.title_result, Routes.RESULT, onBack = back) {
-                PlaceholderLink(R.string.title_feedback) { navController.navigate(Routes.FEEDBACK) }
+                PlaceholderLink(R.string.title_feedback) { go(Routes.FEEDBACK) }
+                PlaceholderLink(R.string.nav_home, home)
             }
         }
         composable(Routes.HISTORY) {
             PlaceholderScreen(R.string.title_history, Routes.HISTORY, onBack = back) {
-                PlaceholderLink(R.string.title_result) { navController.navigate(Routes.RESULT) }
+                PlaceholderLink(R.string.title_result) { go(Routes.RESULT) }
             }
         }
         composable(Routes.ABOUT_MODEL) {
@@ -155,12 +175,14 @@ fun AppNavHost(
         }
         composable(Routes.ABOUT) {
             PlaceholderScreen(R.string.title_about, Routes.ABOUT, onBack = back) {
-                PlaceholderLink(R.string.title_about_model) { navController.navigate(Routes.ABOUT_MODEL) }
-                PlaceholderLink(R.string.title_onboarding) { navController.navigate(Routes.ONBOARDING) }
+                PlaceholderLink(R.string.title_about_model) { go(Routes.ABOUT_MODEL) }
+                PlaceholderLink(R.string.title_onboarding) { go(Routes.ONBOARDING) }
             }
         }
         composable(Routes.FEEDBACK) {
-            PlaceholderScreen(R.string.title_feedback, Routes.FEEDBACK, onBack = back)
+            PlaceholderScreen(R.string.title_feedback, Routes.FEEDBACK, onBack = back) {
+                PlaceholderLink(R.string.nav_home, home)
+            }
         }
         composable(Routes.SETTINGS) {
             SettingsScreen(language = language, onLanguageChange = onLanguageChange, onBack = back)
@@ -168,15 +190,68 @@ fun AppNavHost(
     }
 }
 
-/** Quality check for the captured photo; a placeholder until CAM-001 supplies a photo. */
+/** Navigates to [route] without stacking a second copy of it on top. */
+fun NavHostController.navigateSingleTop(route: String) {
+    navigate(route) { launchSingleTop = true }
+}
+
+/** Back to Home, popping everything above it (Home itself stays: inclusive = false). */
+fun NavHostController.navigateHome() {
+    navigate(Routes.HOME) {
+        popUpTo(Routes.HOME) { inclusive = false }
+        launchSingleTop = true
+    }
+}
+
+/**
+ * Capture destination: shows [CaptureScreen]; a chosen image is decoded off the main thread
+ * (in the activity-scoped [photoHolder], so it survives rotation) with a [LoadingView], an
+ * [ErrorView] on failure, and [onLoaded] once the bitmap is in the holder.
+ *
+ * [source] = gallery shows the same screen: CaptureScreen does not expose an auto-launch of
+ * the Photo Picker, so the user taps its gallery button.
+ */
+@Composable
+private fun CaptureRoute(
+    source: CaptureSource,
+    imageSource: ImageSource,
+    photoHolder: CapturedPhotoViewModel,
+    onLoaded: () -> Unit,
+    onBack: () -> Unit,
+) {
+    val state by photoHolder.loadState.collectAsState()
+    val tagged = Modifier.testTag("screen_${Routes.capture(source)}")
+    LaunchedEffect(state) {
+        if (state == PhotoLoadState.Loaded) {
+            photoHolder.consumeLoaded()
+            onLoaded()
+        }
+    }
+    when (val s = state) {
+        PhotoLoadState.Loading, PhotoLoadState.Loaded -> LoadingView(modifier = tagged)
+        is PhotoLoadState.Failed -> ErrorView(
+            error = s.error,
+            onRetry = photoHolder::dismissError,
+            onChooseAnotherPhoto = photoHolder::dismissError,
+            modifier = tagged,
+        )
+        PhotoLoadState.Idle -> CaptureScreen(
+            onImage = { uri -> photoHolder.load { imageSource.load(uri) } },
+            onBack = onBack,
+            modifier = tagged,
+        )
+    }
+}
+
+/** Quality check for the captured photo; a placeholder if the holder is empty (e.g. after process death). */
 @Composable
 private fun QualityRoute(
-    capturedPhoto: CapturedPhoto,
+    photoHolder: CapturedPhotoViewModel,
     onRetake: () -> Unit,
     onContinue: () -> Unit,
     onBack: () -> Unit,
 ) {
-    val bitmap by capturedPhoto.bitmap.collectAsState()
+    val bitmap by photoHolder.photo.collectAsState()
     val photo = bitmap
     if (photo == null) {
         PlaceholderScreen(R.string.title_quality, Routes.QUALITY, onBack = onBack) {
@@ -274,5 +349,5 @@ private fun SettingsPreview() {
 @Preview(showBackground = true, widthDp = 360, heightDp = 780)
 @Composable
 private fun RootPreview() {
-    AgroLeafRoot(languageStore = remember { InMemoryLanguageStore() })
+    AgroLeafRoot(languageStore = remember { InMemoryLanguageStore() }, imageSource = remember { FakeImageSource() })
 }

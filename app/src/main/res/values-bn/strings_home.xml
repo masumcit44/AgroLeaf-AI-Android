@@ -21,6 +21,7 @@
     <string name="nav_about">সম্পর্কে</string>
     <string name="nav_settings">সেটিংস</string>
     <string name="nav_back">পেছনে</string>
+    <string name="nav_home">হোম</string>
     <string name="lang_toggle">English</string>
     <string name="lang_toggle_cd">ভাষা পরিবর্তন করুন (Switch language to English)</string>
     <string name="settings_language">ভাষা</string>

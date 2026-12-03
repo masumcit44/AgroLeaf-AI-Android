@@ -30,4 +30,16 @@ class NavigationTest {
         assertEquals(CaptureSource.CAMERA, CaptureSource.fromRouteValue(null))
         assertEquals(CaptureSource.CAMERA, CaptureSource.fromRouteValue("scanner"))
     }
+
+    @Test
+    fun captureArgParsingIsExactAndSafe() {
+        assertEquals(CaptureSource.GALLERY, CaptureSource.fromRouteValue("gallery"))
+        assertEquals(CaptureSource.CAMERA, CaptureSource.fromRouteValue(""))
+        assertEquals(CaptureSource.CAMERA, CaptureSource.fromRouteValue("GALLERY"))
+        assertEquals(CaptureSource.CAMERA, CaptureSource.fromRouteValue(" gallery"))
+        // The concrete route's last segment parses back to the same source.
+        CaptureSource.entries.forEach {
+            assertEquals(it, CaptureSource.fromRouteValue(Routes.capture(it).substringAfterLast('/')))
+        }
+    }
 }
