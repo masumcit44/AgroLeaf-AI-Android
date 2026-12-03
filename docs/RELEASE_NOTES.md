@@ -23,6 +23,7 @@ AgroLeaf AI checks a photo of a rice leaf for disease. It runs fully offline on 
 ## Known limits
 
 - Photos unlike field photos are unreliable. Leaves on white paper score macro-F1 0.37 (BD5 external set, 4 classes only), and photos of a screen score about 0.65.
+- **New districts are unreliable:** on Sirajganj + Pabna field photos (external, 1,000 in-scope) accuracy is 28.7%, many photos are wrongly called tungro with high confidence, and diseases the model does not know (e.g. bacterial leaf blight) are usually given a confident wrong name. See `docs/MODEL_CARD.md`.
 - Leaf smut comes from a single data source and is most often confused with brown spot.
 - About 1 in 4 leaves from other crops pass the not-rice gate.
 - The app does not replace an agriculture officer.
