@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-DATA-005 (About-this-model screen). English. Numbers come from report.json / MODEL_CARD, not from here. -->
+<resources>
+    <string name="aboutmodel_disclaimer">A screening aid, not a diagnosis. Always confirm with an agriculture officer or call 16123 (Krishi Call Centre).</string>
+    <string name="aboutmodel_version">Model version: %1$s</string>
+    <string name="aboutmodel_scratch">Trained from scratch on Bangladesh rice leaf photos (no pretrained weights).</string>
+    <string name="aboutmodel_not_scratch">Not trained from scratch.</string>
+    <string name="aboutmodel_offline">Runs on your phone, works offline. Your photos never leave the device.</string>
+    <string name="aboutmodel_data">Photos: %1$s for training, %2$s for checking, %3$s for the internal test.</string>
+    <string name="aboutmodel_classes_title">What it can tell apart</string>
+    <string name="aboutmodel_classes_body">6 rice leaf conditions, plus a check that the photo is a rice leaf at all:</string>
+    <string name="aboutmodel_tiers_title">How the confidence levels work</string>
+    <string name="aboutmodel_tier_high">High: the top answer is at least %1$s sure (%2$s for a healthy leaf). The disease is shown.</string>
+    <string name="aboutmodel_tier_medium">Medium: at least %1$s sure. The top two answers are shown and you are asked to take another photo.</string>
+    <string name="aboutmodel_tier_low">Not sure: below that. The app says \"I am not sure\" instead of guessing.</string>
+    <string name="aboutmodel_tier_not_rice">Not rice: the not-rice check fired. No disease is shown.</string>
+    <string name="aboutmodel_tiers_measured">How each level did on the internal test:</string>
+    <string name="aboutmodel_tier_name_high">High</string>
+    <string name="aboutmodel_tier_name_medium">Medium</string>
+    <string name="aboutmodel_tier_name_low">Not sure</string>
+    <string name="aboutmodel_metrics_title">How accurate is it?</string>
+    <string name="aboutmodel_metrics_body">Every number shows the test set it was measured on and how many photos (n).</string>
+    <string name="aboutmodel_places_title">Results by place</string>
+    <string name="aboutmodel_places_body">Accuracy depends on where and how the photo was taken.</string>
+    <string name="aboutmodel_weakness">Known weakness</string>
+    <string name="aboutmodel_test_set">Test set: %1$s</string>
+    <string name="aboutmodel_n">n = %1$s photos</string>
+    <string name="aboutmodel_metric_cd">%1$s: %2$s. Test set: %3$s. n = %4$s photos.</string>
+    <string name="aboutmodel_source">Data: %1$s</string>
+    <string name="aboutmodel_limits_title">Known limits</string>
+    <string name="aboutmodel_error">The model report could not be loaded.</string>
+    <string name="aboutmodel_class_healthy">Healthy leaf</string>
+    <string name="aboutmodel_class_blast">Blast</string>
+    <string name="aboutmodel_class_brown_spot">Brown Spot</string>
+    <string name="aboutmodel_class_leaf_smut">Leaf Smut</string>
+    <string name="aboutmodel_class_tungro">Tungro</string>
+    <string name="aboutmodel_class_sheath_blight">Sheath Blight</string>
+    <string name="aboutmodel_class_not_rice">Not a rice leaf (check)</string>
+</resources>
