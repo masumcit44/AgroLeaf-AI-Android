@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
@@ -72,6 +73,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -145,11 +147,15 @@ fun CaptureScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onBack) { Text("← " + stringResource(R.string.capture_back)) }
+            TextButton(
+                onClick = onBack,
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) { Text(stringResource(R.string.capture_back)) }
             Text(
                 text = stringResource(R.string.capture_title),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
+                modifier = Modifier.semantics { heading() },
             )
         }
 
@@ -165,7 +171,7 @@ fun CaptureScreen(
             onClick = {
                 picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
             },
-            modifier = Modifier.fillMaxWidth().testTag(CaptureTags.GALLERY),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag(CaptureTags.GALLERY),
         ) {
             Text(stringResource(R.string.capture_gallery_btn))
         }
@@ -275,7 +281,9 @@ private fun PermissionCard(text: String, buttonText: String, buttonTag: String, 
             fontWeight = FontWeight.Bold,
         )
         Text(text, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
-        Button(onClick = onClick, modifier = Modifier.testTag(buttonTag)) { Text(buttonText) }
+        Button(onClick = onClick, modifier = Modifier.heightIn(min = 48.dp).testTag(buttonTag)) {
+            Text(buttonText)
+        }
     }
 }
 
@@ -376,7 +384,7 @@ private fun CameraPreviewWithShutter(onCaptured: (Uri) -> Unit, onCaptureFailed:
                 },
             )
         },
-        modifier = Modifier.fillMaxWidth().testTag(CaptureTags.SHUTTER),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag(CaptureTags.SHUTTER),
     ) {
         Text(
             stringResource(if (capturing) R.string.capture_capturing else R.string.capture_take_photo),

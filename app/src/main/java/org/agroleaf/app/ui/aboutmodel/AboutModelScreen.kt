@@ -70,7 +70,11 @@ fun AboutModelRoute(language: AppLanguage, onBack: () -> Unit) {
             Modifier.fillMaxSize().padding(16.dp).testTag(SCREEN_TAG),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(stringResource(R.string.aboutmodel_error), style = MaterialTheme.typography.bodyLarge)
+            Text(
+                stringResource(R.string.aboutmodel_error),
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.semantics { heading() },
+            )
             BackButton(onBack)
         }
     }

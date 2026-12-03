@@ -18,6 +18,7 @@
     <string name="feedback_unsure">জানি না</string>
     <string name="feedback_note_label">মন্তব্য (ঐচ্ছিক)</string>
     <string name="feedback_note_hint">যেমন: মাঠে আপনি কী দেখেছেন</string>
+    <string name="feedback_note_counter">%1$d / %2$d</string>
     <string name="feedback_save">মতামত সংরক্ষণ করুন</string>
     <string name="feedback_clear">আমার মতামত মুছুন</string>
     <string name="feedback_save_failed">সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।</string>

@@ -12,7 +12,7 @@
     <string name="home_crop_wheat">গম</string>
     <string name="home_crop_potato">আলু</string>
     <string name="home_crop_tomato">টমেটো</string>
-    <string name="home_crop_active">চালু</string>
+    <string name="home_crop_active">এখন সমর্থিত</string>
     <string name="home_crop_upcoming">শীঘ্রই আসছে</string>
     <string name="home_crop_upcoming_toast">এই ফসল শীঘ্রই আসছে। এখন শুধু ধান সমর্থিত।</string>
     <string name="home_safety">এটি পরামর্শ, চূড়ান্ত রোগ নির্ণয় নয় — 16123</string>

@@ -130,7 +130,11 @@ private fun FeedbackForm(record: ScanRecord, repository: HistoryRepository, cloc
         stringResource(R.string.feedback_predicted, stringResource(classLabelRes(record.top1ClassId))),
         style = MaterialTheme.typography.bodyLarge,
     )
-    Text(stringResource(R.string.feedback_question), style = MaterialTheme.typography.titleMedium)
+    Text(
+        stringResource(R.string.feedback_question),
+        style = MaterialTheme.typography.titleMedium,
+        modifier = Modifier.semantics { heading() },
+    )
     Column(Modifier.selectableGroup()) {
         FeedbackChoice.entries.forEach { choice ->
             Row(
@@ -151,7 +155,9 @@ private fun FeedbackForm(record: ScanRecord, repository: HistoryRepository, cloc
         onValueChange = { note = it.take(FEEDBACK_NOTE_MAX) },
         label = { Text(stringResource(R.string.feedback_note_label)) },
         placeholder = { Text(stringResource(R.string.feedback_note_hint)) },
-        supportingText = { Text("${note.length} / $FEEDBACK_NOTE_MAX") },
+        supportingText = {
+            Text(stringResource(R.string.feedback_note_counter, note.length, FEEDBACK_NOTE_MAX))
+        },
         maxLines = 4,
         modifier = Modifier.fillMaxWidth().testTag("feedback_note"),
     )

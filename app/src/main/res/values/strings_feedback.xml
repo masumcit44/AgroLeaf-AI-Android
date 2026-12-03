@@ -18,6 +18,7 @@
     <string name="feedback_unsure">I don\'t know</string>
     <string name="feedback_note_label">Note (optional)</string>
     <string name="feedback_note_hint">e.g. what you saw in the field</string>
+    <string name="feedback_note_counter">%1$d / %2$d</string>
     <string name="feedback_save">Save feedback</string>
     <string name="feedback_clear">Remove my feedback</string>
     <string name="feedback_save_failed">Could not save. Please try again.</string>

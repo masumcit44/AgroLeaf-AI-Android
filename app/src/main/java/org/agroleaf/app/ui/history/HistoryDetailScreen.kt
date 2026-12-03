@@ -121,11 +121,14 @@ fun HistoryDetailScreen(
                                         onDeleted()
                                     }
                                 },
-                                modifier = Modifier.testTag("history_delete_confirm"),
+                                modifier = Modifier.heightIn(min = 48.dp).testTag("history_delete_confirm"),
                             ) { Text(stringResource(R.string.history_delete_yes)) }
                         },
                         dismissButton = {
-                            TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.history_cancel)) }
+                            TextButton(
+                                onClick = { confirmDelete = false },
+                                modifier = Modifier.heightIn(min = 48.dp),
+                            ) { Text(stringResource(R.string.history_cancel)) }
                         },
                     )
                 }
