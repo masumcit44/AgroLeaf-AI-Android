@@ -23,7 +23,13 @@ variants as expected. Five of six x2.5 brightness variants do **not** cross
 `TOO_BRIGHT = 220`: their measured mean luma is 217.7 (healthy), 197.9
 (brown spot), 196.6 (leaf smut), 208.3 (tungro), and 182.1 (sheath blight).
 Those five measured gaps are explicitly asserted in the test rather than
-misreported as detections; the remaining x2.5 variant is detected as too bright.
+misreported as detections; the remaining x2.5 variant (blast, mean luma 221.0) is
+detected as too bright, only 1.0 above the threshold.
+
+Sample variants carry `label` = the source sample's `classId`. The test passes
+the full decoded image (up to 320 px) to `ImageQuality.assess(IntArray, ...)`; it
+does not apply the 256 px `evalSize` downscale used by the on-device `Bitmap`
+path, so on-device sharpness values may differ somewhat.
 No production thresholds or `ImageQuality.kt` behavior is changed.
 
 Synthetic non-leaf examples have `label: "not_leaf"` and a null

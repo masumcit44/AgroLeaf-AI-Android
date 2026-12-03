@@ -2,6 +2,7 @@
   {
     "file": "healthy_clean.jpg",
     "source": "healthy.jpg",
+    "label": "healthy",
     "transform": "clean",
     "expected_quality": "ok",
     "licence": "CC BY 4.0",
@@ -10,6 +11,7 @@
   {
     "file": "healthy_gaussian_blur_radius_4.jpg",
     "source": "healthy.jpg",
+    "label": "healthy",
     "transform": "gaussian_blur_radius_4",
     "expected_quality": "blurry",
     "licence": "CC BY 4.0",
@@ -18,6 +20,7 @@
   {
     "file": "healthy_gaussian_blur_radius_8.jpg",
     "source": "healthy.jpg",
+    "label": "healthy",
     "transform": "gaussian_blur_radius_8",
     "expected_quality": "blurry",
     "licence": "CC BY 4.0",
@@ -26,6 +29,7 @@
   {
     "file": "healthy_brightness_0.15.jpg",
     "source": "healthy.jpg",
+    "label": "healthy",
     "transform": "brightness_0.15",
     "expected_quality": "too_dark",
     "licence": "CC BY 4.0",
@@ -34,6 +38,7 @@
   {
     "file": "healthy_brightness_0.3.jpg",
     "source": "healthy.jpg",
+    "label": "healthy",
     "transform": "brightness_0.3",
     "expected_quality": "too_dark",
     "licence": "CC BY 4.0",
@@ -42,6 +47,7 @@
   {
     "file": "healthy_brightness_2.5.jpg",
     "source": "healthy.jpg",
+    "label": "healthy",
     "transform": "brightness_2.5",
     "expected_quality": "too_bright",
     "licence": "CC BY 4.0",
@@ -50,6 +56,7 @@
   {
     "file": "healthy_rotate_90_clockwise.jpg",
     "source": "healthy.jpg",
+    "label": "healthy",
     "transform": "rotate_90_clockwise",
     "expected_quality": "ok",
     "licence": "CC BY 4.0",
@@ -58,6 +65,7 @@
   {
     "file": "blast_clean.jpg",
     "source": "blast.jpg",
+    "label": "blast",
     "transform": "clean",
     "expected_quality": "ok",
     "licence": "CC0 1.0",
@@ -66,6 +74,7 @@
   {
     "file": "blast_gaussian_blur_radius_4.jpg",
     "source": "blast.jpg",
+    "label": "blast",
     "transform": "gaussian_blur_radius_4",
     "expected_quality": "blurry",
     "licence": "CC0 1.0",
@@ -74,6 +83,7 @@
   {
     "file": "blast_gaussian_blur_radius_8.jpg",
     "source": "blast.jpg",
+    "label": "blast",
     "transform": "gaussian_blur_radius_8",
     "expected_quality": "blurry",
     "licence": "CC0 1.0",
@@ -82,6 +92,7 @@
   {
     "file": "blast_brightness_0.15.jpg",
     "source": "blast.jpg",
+    "label": "blast",
     "transform": "brightness_0.15",
     "expected_quality": "too_dark",
     "licence": "CC0 1.0",
@@ -90,6 +101,7 @@
   {
     "file": "blast_brightness_0.3.jpg",
     "source": "blast.jpg",
+    "label": "blast",
     "transform": "brightness_0.3",
     "expected_quality": "too_dark",
     "licence": "CC0 1.0",
@@ -98,6 +110,7 @@
   {
     "file": "blast_brightness_2.5.jpg",
     "source": "blast.jpg",
+    "label": "blast",
     "transform": "brightness_2.5",
     "expected_quality": "too_bright",
     "licence": "CC0 1.0",
@@ -106,6 +119,7 @@
   {
     "file": "blast_rotate_90_clockwise.jpg",
     "source": "blast.jpg",
+    "label": "blast",
     "transform": "rotate_90_clockwise",
     "expected_quality": "ok",
     "licence": "CC0 1.0",
@@ -114,6 +128,7 @@
   {
     "file": "brown_spot_clean.jpg",
     "source": "brown_spot.jpg",
+    "label": "brown_spot",
     "transform": "clean",
     "expected_quality": "ok",
     "licence": "CC BY 4.0",
@@ -122,6 +137,7 @@
   {
     "file": "brown_spot_gaussian_blur_radius_4.jpg",
     "source": "brown_spot.jpg",
+    "label": "brown_spot",
     "transform": "gaussian_blur_radius_4",
     "expected_quality": "blurry",
     "licence": "CC BY 4.0",
@@ -130,6 +146,7 @@
   {
     "file": "brown_spot_gaussian_blur_radius_8.jpg",
     "source": "brown_spot.jpg",
+    "label": "brown_spot",
     "transform": "gaussian_blur_radius_8",
     "expected_quality": "blurry",
     "licence": "CC BY 4.0",
@@ -138,6 +155,7 @@
   {
     "file": "brown_spot_brightness_0.15.jpg",
     "source": "brown_spot.jpg",
+    "label": "brown_spot",
     "transform": "brightness_0.15",
     "expected_quality": "too_dark",
     "licence": "CC BY 4.0",
@@ -146,6 +164,7 @@
   {
     "file": "brown_spot_brightness_0.3.jpg",
     "source": "brown_spot.jpg",
+    "label": "brown_spot",
     "transform": "brightness_0.3",
     "expected_quality": "too_dark",
     "licence": "CC BY 4.0",
@@ -154,6 +173,7 @@
   {
     "file": "brown_spot_brightness_2.5.jpg",
     "source": "brown_spot.jpg",
+    "label": "brown_spot",
     "transform": "brightness_2.5",
     "expected_quality": "too_bright",
     "licence": "CC BY 4.0",
@@ -162,6 +182,7 @@
   {
     "file": "brown_spot_rotate_90_clockwise.jpg",
     "source": "brown_spot.jpg",
+    "label": "brown_spot",
     "transform": "rotate_90_clockwise",
     "expected_quality": "ok",
     "licence": "CC BY 4.0",
@@ -170,6 +191,7 @@
   {
     "file": "leaf_smut_clean.jpg",
     "source": "leaf_smut.jpg",
+    "label": "leaf_smut",
     "transform": "clean",
     "expected_quality": "ok",
     "licence": "CC BY 4.0",
@@ -178,6 +200,7 @@
   {
     "file": "leaf_smut_gaussian_blur_radius_4.jpg",
     "source": "leaf_smut.jpg",
+    "label": "leaf_smut",
     "transform": "gaussian_blur_radius_4",
     "expected_quality": "blurry",
     "licence": "CC BY 4.0",
@@ -186,6 +209,7 @@
   {
     "file": "leaf_smut_gaussian_blur_radius_8.jpg",
     "source": "leaf_smut.jpg",
+    "label": "leaf_smut",
     "transform": "gaussian_blur_radius_8",
     "expected_quality": "blurry",
     "licence": "CC BY 4.0",
@@ -194,6 +218,7 @@
   {
     "file": "leaf_smut_brightness_0.15.jpg",
     "source": "leaf_smut.jpg",
+    "label": "leaf_smut",
     "transform": "brightness_0.15",
     "expected_quality": "too_dark",
     "licence": "CC BY 4.0",
@@ -202,6 +227,7 @@
   {
     "file": "leaf_smut_brightness_0.3.jpg",
     "source": "leaf_smut.jpg",
+    "label": "leaf_smut",
     "transform": "brightness_0.3",
     "expected_quality": "too_dark",
     "licence": "CC BY 4.0",
@@ -210,6 +236,7 @@
   {
     "file": "leaf_smut_brightness_2.5.jpg",
     "source": "leaf_smut.jpg",
+    "label": "leaf_smut",
     "transform": "brightness_2.5",
     "expected_quality": "too_bright",
     "licence": "CC BY 4.0",
@@ -218,6 +245,7 @@
   {
     "file": "leaf_smut_rotate_90_clockwise.jpg",
     "source": "leaf_smut.jpg",
+    "label": "leaf_smut",
     "transform": "rotate_90_clockwise",
     "expected_quality": "ok",
     "licence": "CC BY 4.0",
@@ -226,6 +254,7 @@
   {
     "file": "tungro_clean.jpg",
     "source": "tungro.jpg",
+    "label": "tungro",
     "transform": "clean",
     "expected_quality": "ok",
     "licence": "CC BY 4.0",
@@ -234,6 +263,7 @@
   {
     "file": "tungro_gaussian_blur_radius_4.jpg",
     "source": "tungro.jpg",
+    "label": "tungro",
     "transform": "gaussian_blur_radius_4",
     "expected_quality": "blurry",
     "licence": "CC BY 4.0",
@@ -242,6 +272,7 @@
   {
     "file": "tungro_gaussian_blur_radius_8.jpg",
     "source": "tungro.jpg",
+    "label": "tungro",
     "transform": "gaussian_blur_radius_8",
     "expected_quality": "blurry",
     "licence": "CC BY 4.0",
@@ -250,6 +281,7 @@
   {
     "file": "tungro_brightness_0.15.jpg",
     "source": "tungro.jpg",
+    "label": "tungro",
     "transform": "brightness_0.15",
     "expected_quality": "too_dark",
     "licence": "CC BY 4.0",
@@ -258,6 +290,7 @@
   {
     "file": "tungro_brightness_0.3.jpg",
     "source": "tungro.jpg",
+    "label": "tungro",
     "transform": "brightness_0.3",
     "expected_quality": "too_dark",
     "licence": "CC BY 4.0",
@@ -266,6 +299,7 @@
   {
     "file": "tungro_brightness_2.5.jpg",
     "source": "tungro.jpg",
+    "label": "tungro",
     "transform": "brightness_2.5",
     "expected_quality": "too_bright",
     "licence": "CC BY 4.0",
@@ -274,6 +308,7 @@
   {
     "file": "tungro_rotate_90_clockwise.jpg",
     "source": "tungro.jpg",
+    "label": "tungro",
     "transform": "rotate_90_clockwise",
     "expected_quality": "ok",
     "licence": "CC BY 4.0",
@@ -282,6 +317,7 @@
   {
     "file": "sheath_blight_clean.jpg",
     "source": "sheath_blight.jpg",
+    "label": "sheath_blight",
     "transform": "clean",
     "expected_quality": "ok",
     "licence": "CC BY 4.0",
@@ -290,6 +326,7 @@
   {
     "file": "sheath_blight_gaussian_blur_radius_4.jpg",
     "source": "sheath_blight.jpg",
+    "label": "sheath_blight",
     "transform": "gaussian_blur_radius_4",
     "expected_quality": "blurry",
     "licence": "CC BY 4.0",
@@ -298,6 +335,7 @@
   {
     "file": "sheath_blight_gaussian_blur_radius_8.jpg",
     "source": "sheath_blight.jpg",
+    "label": "sheath_blight",
     "transform": "gaussian_blur_radius_8",
     "expected_quality": "blurry",
     "licence": "CC BY 4.0",
@@ -306,6 +344,7 @@
   {
     "file": "sheath_blight_brightness_0.15.jpg",
     "source": "sheath_blight.jpg",
+    "label": "sheath_blight",
     "transform": "brightness_0.15",
     "expected_quality": "too_dark",
     "licence": "CC BY 4.0",
@@ -314,6 +353,7 @@
   {
     "file": "sheath_blight_brightness_0.3.jpg",
     "source": "sheath_blight.jpg",
+    "label": "sheath_blight",
     "transform": "brightness_0.3",
     "expected_quality": "too_dark",
     "licence": "CC BY 4.0",
@@ -322,6 +362,7 @@
   {
     "file": "sheath_blight_brightness_2.5.jpg",
     "source": "sheath_blight.jpg",
+    "label": "sheath_blight",
     "transform": "brightness_2.5",
     "expected_quality": "too_bright",
     "licence": "CC BY 4.0",
@@ -330,6 +371,7 @@
   {
     "file": "sheath_blight_rotate_90_clockwise.jpg",
     "source": "sheath_blight.jpg",
+    "label": "sheath_blight",
     "transform": "rotate_90_clockwise",
     "expected_quality": "ok",
     "licence": "CC BY 4.0",

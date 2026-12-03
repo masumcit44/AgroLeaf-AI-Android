@@ -88,6 +88,7 @@ def main() -> None:
             entry = {
                 "file": filename,
                 "source": source_file,
+                "label": sample["classId"],
                 "transform": transform,
                 "expected_quality": expected_quality,
                 "licence": sample["source"]["licence"],

@@ -54,6 +54,11 @@ class RobustnessSetTest {
                 continue
             }
 
+            assertEquals(
+                "$filename label must match its source sample",
+                entry.getValue("source").jsonPrimitive.content.removeSuffix(".jpg"),
+                label,
+            )
             val expected = entry["expected_quality"]?.jsonPrimitive?.content
             when (expected) {
                 "ok" -> assertTrue("$filename expected ok: $report", report.isGood)
