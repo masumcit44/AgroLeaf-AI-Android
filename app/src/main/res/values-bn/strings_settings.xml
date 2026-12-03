@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-UI-004 Settings. Bangla. -->
+<resources>
+    <string name="settings_history">স্ক্যানের ইতিহাস</string>
+    <string name="settings_history_desc">ইতিহাস শুধু এই ফোনে সংরক্ষিত থাকে।</string>
+    <string name="settings_clear_history">সব ইতিহাস মুছুন</string>
+    <string name="settings_clear_history_cd">এই ফোন থেকে সংরক্ষিত সব স্ক্যান মুছে ফেলুন</string>
+    <string name="settings_clear_confirm_title">সব ইতিহাস মুছবেন?</string>
+    <string name="settings_clear_confirm_body">সংরক্ষিত সব স্ক্যান ও তাদের ছবি এই ফোন থেকে মুছে যাবে। এটি আর ফেরানো যাবে না।</string>
+    <string name="settings_clear_confirm_yes">মুছুন</string>
+    <string name="settings_clear_confirm_no">বাতিল</string>
+    <string name="settings_history_cleared">ইতিহাস মুছে ফেলা হয়েছে।</string>
+    <string name="settings_welcome">স্বাগত নির্দেশিকা</string>
+    <string name="settings_show_onboarding">স্বাগত পৃষ্ঠাগুলো আবার দেখুন</string>
+</resources>
