@@ -47,7 +47,10 @@ class AndroidImageSource(context: Context) : ImageSource {
         if (SampleImages.assetPathFromUri(uri.scheme, uri.path) != null) return null
         if (uri.scheme == "file") {
             val file = File(requireNotNull(uri.path))
-            return ImageInput.validate(null, file.name, file.length())
+            // Our own camera captures (app cache) are always JPEG and are downsampled on decode,
+            // so the picker's file-size limit does not apply to them.
+            val own = file.canonicalPath.startsWith(appContext.cacheDir.canonicalPath)
+            return ImageInput.validate(null, file.name, if (own) null else file.length())
         }
         val resolver = appContext.contentResolver
         var name: String? = null
