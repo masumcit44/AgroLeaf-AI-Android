@@ -2,22 +2,18 @@ package org.agroleaf.app.ui.navigation
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -25,11 +21,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -42,7 +36,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import androidx.lifecycle.viewmodel.compose.viewModel
+import org.agroleaf.app.core.contracts.HistoryRepository
 import org.agroleaf.app.core.contracts.ImageSource
+import org.agroleaf.app.core.fakes.FakeHistoryRepository
 import org.agroleaf.app.core.fakes.FakeImageSource
 import org.agroleaf.app.ui.capture.CaptureScreen
 import org.agroleaf.app.ui.common.states.ErrorView
@@ -63,7 +59,16 @@ import org.agroleaf.app.ui.language.AppLanguage
 import org.agroleaf.app.ui.language.InMemoryLanguageStore
 import org.agroleaf.app.ui.language.LanguageStore
 import org.agroleaf.app.ui.language.LocalizedContent
+import org.agroleaf.app.ui.about.AboutScreen
+import org.agroleaf.app.ui.about.appVersionName
+import org.agroleaf.app.ui.onboarding.ConsentStore
+import org.agroleaf.app.ui.onboarding.InMemoryConsentStore
+import org.agroleaf.app.ui.onboarding.OnboardingScreen
+import org.agroleaf.app.ui.onboarding.StartDestination
 import org.agroleaf.app.ui.quality.QualityCheckScreen
+import org.agroleaf.app.ui.settings.SettingsScreen
+import kotlinx.coroutines.flow.first
+import androidx.compose.ui.platform.LocalContext
 import org.agroleaf.app.ui.theme.AgroLeafTheme
 
 /**
@@ -77,16 +82,26 @@ fun AgroLeafRoot(
     // Called outside the NavHost, so this is scoped to the activity's ViewModelStore.
     photoHolder: CapturedPhotoViewModel = viewModel(),
     navController: NavHostController = rememberNavController(),
+    // APP-UI-004: consent flag (start on onboarding until given) and history for Settings.
+    // Defaults keep previews / older tests on Home with an in-memory history.
+    consentStore: ConsentStore = remember { InMemoryConsentStore(accepted = true) },
+    historyRepository: HistoryRepository = remember { FakeHistoryRepository() },
 ) {
     val language by languageStore.language.collectAsState(initial = null)
     val current = language
-    if (current == null) {
+    // Resolved once from the stored flag: a later change must not swap the NavHost graph.
+    val start by produceState<String?>(initialValue = null, consentStore) {
+        value = StartDestination.resolve(consentStore.accepted.first())
+    }
+    val startRoute = start
+    if (current == null || startRoute == null) {
         // First DataStore read (a few ms): render nothing rather than flash the wrong language.
         AgroLeafTheme { Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {} }
         return
     }
     val scope = rememberCoroutineScope()
     val setLanguage: (AppLanguage) -> Unit = { scope.launch { languageStore.set(it) } }
+    val acceptConsent: () -> Unit = { scope.launch { consentStore.accept() } }
     LocalizedContent(current) {
         AgroLeafTheme {
             Scaffold(containerColor = MaterialTheme.colorScheme.background) { insets ->
@@ -97,6 +112,15 @@ fun AgroLeafRoot(
                     imageSource = imageSource,
                     photoHolder = photoHolder,
                     modifier = Modifier.padding(insets),
+                    startDestination = startRoute,
+                    onConsentAccepted = acceptConsent,
+                    // IO: thumbnail files are deleted on the caller's dispatcher. NonCancellable:
+                    // leaving Settings mid-delete must not leave orphan photo files behind.
+                    onClearHistory = {
+                        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.NonCancellable) {
+                            historyRepository.deleteAll()
+                        }
+                    },
                 )
             }
         }
@@ -115,6 +139,9 @@ fun AppNavHost(
     imageSource: ImageSource,
     photoHolder: CapturedPhotoViewModel,
     modifier: Modifier = Modifier,
+    startDestination: String = Routes.START,
+    onConsentAccepted: () -> Unit = {},
+    onClearHistory: suspend () -> Unit = {},
 ) {
     val back: () -> Unit = { navController.popBackStack() }
     val go: (String) -> Unit = { navController.navigateSingleTop(it) }
@@ -123,9 +150,16 @@ fun AppNavHost(
     LaunchedEffect(navController, photoHolder) {
         navController.currentBackStackEntryFlow.collect { photoHolder.onDestinationChanged(it.destination.route) }
     }
-    NavHost(navController = navController, startDestination = Routes.START, modifier = modifier) {
+    NavHost(navController = navController, startDestination = startDestination, modifier = modifier) {
         composable(Routes.ONBOARDING) {
-            PlaceholderScreen(R.string.title_onboarding, Routes.ONBOARDING, onBack = back)
+            // APP-UI-004: accepting stores consent and replaces the whole stack with Home.
+            OnboardingScreen(onAccept = {
+                onConsentAccepted()
+                navController.navigate(Routes.HOME) {
+                    popUpTo(navController.graph.id) { inclusive = true }
+                    launchSingleTop = true
+                }
+            })
         }
         composable(Routes.HOME) {
             HomeScreen(
@@ -159,16 +193,39 @@ fun AppNavHost(
                 onBack = back,
             )
         }
+        // APP-UI-002: classify the held photo off the main thread, then the result (once).
         composable(Routes.ANALYSING) {
-            PlaceholderScreen(R.string.title_analysing, Routes.ANALYSING, onBack = back) {
-                PlaceholderLink(R.string.title_result) { go(Routes.RESULT) }
-            }
+            val analysis = org.agroleaf.app.ui.result.rememberScanAnalysisViewModel()
+            val photo by photoHolder.photo.collectAsState()
+            org.agroleaf.app.ui.result.AnalysingRoute(
+                photo = photo,
+                analysis = analysis,
+                onDone = {
+                    navController.navigate(Routes.RESULT) {
+                        popUpTo(Routes.ANALYSING) { inclusive = true }
+                        launchSingleTop = true
+                    }
+                },
+                onRetake = { analysis.clear(); org.agroleaf.app.ui.result.retakePhoto(navController) },
+                onHome = { analysis.clear(); home() },
+                modifier = Modifier.testTag("screen_${Routes.ANALYSING}"),
+            )
         }
+        // APP-UI-002: confidence-aware result (HIGH / MEDIUM / LOW / NOT_RICE), saved to history once.
         composable(Routes.RESULT) {
-            PlaceholderScreen(R.string.title_result, Routes.RESULT, onBack = back) {
-                PlaceholderLink(R.string.title_feedback) { go(Routes.FEEDBACK) }
-                PlaceholderLink(R.string.nav_home, home)
-            }
+            val container = org.agroleaf.app.ui.result.rememberAppContainer()
+            val analysis = org.agroleaf.app.ui.result.rememberScanAnalysisViewModel(container)
+            val photo by photoHolder.photo.collectAsState()
+            org.agroleaf.app.ui.result.ResultRoute(
+                photo = photo,
+                analysis = analysis,
+                contentRepository = container.contentRepository,
+                language = language.tag,
+                onRetake = { analysis.clear(); org.agroleaf.app.ui.result.retakePhoto(navController) },
+                onHome = { analysis.clear(); home() },
+                onReportWrong = { scanId -> go(Routes.feedback(scanId)) },
+                modifier = Modifier.testTag("screen_${Routes.RESULT}"),
+            )
         }
         // APP-FB-001: history list, detail (report wrong / delete) and CSV export.
         composable(Routes.HISTORY) {
@@ -194,10 +251,9 @@ fun AppNavHost(
             org.agroleaf.app.ui.aboutmodel.AboutModelRoute(language = language, onBack = back)
         }
         composable(Routes.ABOUT) {
-            PlaceholderScreen(R.string.title_about, Routes.ABOUT, onBack = back) {
-                PlaceholderLink(R.string.title_about_model) { go(Routes.ABOUT_MODEL) }
-                PlaceholderLink(R.string.title_onboarding) { go(Routes.ONBOARDING) }
-            }
+            val context = LocalContext.current
+            val version = remember(context) { appVersionName(context) }
+            AboutScreen(versionName = version, onAboutModel = { go(Routes.ABOUT_MODEL) }, onBack = back)
         }
         // APP-FB-001: "what was it really?" for one saved scan (route arg = history record id).
         composable(
@@ -212,7 +268,13 @@ fun AppNavHost(
             )
         }
         composable(Routes.SETTINGS) {
-            SettingsScreen(language = language, onLanguageChange = onLanguageChange, onBack = back)
+            SettingsScreen(
+                language = language,
+                onLanguageChange = onLanguageChange,
+                onClearHistory = onClearHistory,
+                onShowOnboarding = { go(Routes.ONBOARDING) },
+                onBack = back,
+            )
         }
     }
 }
@@ -325,51 +387,6 @@ fun PlaceholderScreen(
 private fun PlaceholderLink(@StringRes label: Int, onClick: () -> Unit) {
     OutlinedButton(onClick = onClick, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
         Text(stringResource(label))
-    }
-}
-
-/** Settings: the bn/en language choice (stored in DataStore, applied immediately). */
-@Composable
-fun SettingsScreen(language: AppLanguage, onLanguageChange: (AppLanguage) -> Unit, onBack: () -> Unit) {
-    Column(
-        modifier = Modifier.fillMaxSize().padding(16.dp).testTag("screen_${Routes.SETTINGS}"),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Text(
-            stringResource(R.string.title_settings),
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.semantics { heading() },
-        )
-        Text(stringResource(R.string.settings_language), style = MaterialTheme.typography.titleMedium)
-        listOf(AppLanguage.BN to R.string.lang_bn, AppLanguage.EN to R.string.lang_en).forEach { (lang, label) ->
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .selectable(selected = lang == language, role = Role.RadioButton) { onLanguageChange(lang) }
-                    .testTag("settings_lang_${lang.tag}"),
-            ) {
-                RadioButton(selected = lang == language, onClick = null)
-                Text(stringResource(label), modifier = Modifier.padding(start = 12.dp))
-            }
-        }
-        Box(Modifier.padding(top = 8.dp)) { PlaceholderLink(R.string.nav_back, onBack) }
-    }
-}
-
-@Preview(showBackground = true, widthDp = 360)
-@Composable
-private fun PlaceholderPreview() {
-    AgroLeafTheme { PlaceholderScreen(R.string.title_result, Routes.RESULT, onBack = {}) }
-}
-
-@Preview(showBackground = true, widthDp = 360)
-@Composable
-private fun SettingsPreview() {
-    LocalizedContent(AppLanguage.BN) {
-        AgroLeafTheme { SettingsScreen(AppLanguage.BN, {}, {}) }
     }
 }
 

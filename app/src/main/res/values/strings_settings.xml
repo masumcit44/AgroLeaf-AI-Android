@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-UI-004 Settings. English. (settings_language, lang_bn, lang_en live in strings_home.xml.) -->
+<resources>
+    <string name="settings_history">Scan history</string>
+    <string name="settings_history_desc">History is stored only on this phone.</string>
+    <string name="settings_clear_history">Clear all history</string>
+    <string name="settings_clear_history_cd">Delete all saved scans from this phone</string>
+    <string name="settings_clear_confirm_title">Delete all history?</string>
+    <string name="settings_clear_confirm_body">All saved scans and their photos will be deleted from this phone. This cannot be undone.</string>
+    <string name="settings_clear_confirm_yes">Delete</string>
+    <string name="settings_clear_confirm_no">Cancel</string>
+    <string name="settings_history_cleared">History cleared.</string>
+    <string name="settings_welcome">Welcome guide</string>
+    <string name="settings_show_onboarding">Show the welcome pages again</string>
+</resources>

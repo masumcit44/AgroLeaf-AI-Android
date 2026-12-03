@@ -21,7 +21,15 @@ class AppContainer(
     appContext: Context? = null,
     val classifier: Classifier = appContext?.let { AgroLeafClassifier(it) } ?: FakeClassifier(),
     val imageSource: ImageSource = appContext?.let { AndroidImageSource(it) } ?: FakeImageSource(),
-    val contentRepository: ContentRepository = FakeContentRepository(),
+    // APP-UI-002: the bundled bn/en disease cards with an app context, the fake otherwise. Parsed
+    // lazily on first card lookup, not in Application.onCreate (no startup cost / startup crash).
+    val contentRepository: ContentRepository =
+        appContext?.let { ctx ->
+            val cards = lazy { org.agroleaf.app.content.AssetContentRepository(ctx) }
+            object : ContentRepository {
+                override fun card(classId: String, lang: String) = cards.value.card(classId, lang)
+            }
+        } ?: FakeContentRepository(),
     // APP-DATA-003: Room history with an app context, in-memory fake otherwise.
     val historyRepository: HistoryRepository =
         appContext?.let { org.agroleaf.app.history.RoomHistoryRepository.create(it) } ?: FakeHistoryRepository(),
