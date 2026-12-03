@@ -1,0 +1,112 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "f2c4f94d7111e9d22219f6d49c1715d1",
+    "entities": [
+      {
+        "tableName": "scan_records",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp_ms` INTEGER NOT NULL, `tier` TEXT NOT NULL, `top1_class_id` TEXT NOT NULL, `top1_probability` REAL NOT NULL, `top2_class_id` TEXT, `top2_probability` REAL, `abstain_reason` TEXT NOT NULL, `model_version` TEXT, `inference_ms` INTEGER, `thumbnail_path` TEXT, `feedback_label` TEXT, `feedback_note` TEXT, `feedback_timestamp_ms` INTEGER)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "timestampMs",
+            "columnName": "timestamp_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tier",
+            "columnName": "tier",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "top1ClassId",
+            "columnName": "top1_class_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "top1Probability",
+            "columnName": "top1_probability",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "top2ClassId",
+            "columnName": "top2_class_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "top2Probability",
+            "columnName": "top2_probability",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "abstainReason",
+            "columnName": "abstain_reason",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "model_version",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "inferenceMs",
+            "columnName": "inference_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "thumbnailPath",
+            "columnName": "thumbnail_path",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "feedbackLabel",
+            "columnName": "feedback_label",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "feedbackNote",
+            "columnName": "feedback_note",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "feedbackTimestampMs",
+            "columnName": "feedback_timestamp_ms",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_scan_records_timestamp_ms",
+            "unique": false,
+            "columnNames": [
+              "timestamp_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_scan_records_timestamp_ms` ON `${TABLE_NAME}` (`timestamp_ms`)"
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'f2c4f94d7111e9d22219f6d49c1715d1')"
+    ]
+  }
+}

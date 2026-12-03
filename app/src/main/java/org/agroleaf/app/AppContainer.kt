@@ -21,5 +21,7 @@ class AppContainer(
     val classifier: Classifier = appContext?.let { AgroLeafClassifier(it) } ?: FakeClassifier(),
     val imageSource: ImageSource = FakeImageSource(),
     val contentRepository: ContentRepository = FakeContentRepository(),
-    val historyRepository: HistoryRepository = FakeHistoryRepository(),
+    // APP-DATA-003: Room history with an app context, in-memory fake otherwise.
+    val historyRepository: HistoryRepository =
+        appContext?.let { org.agroleaf.app.history.RoomHistoryRepository.create(it) } ?: FakeHistoryRepository(),
 )
