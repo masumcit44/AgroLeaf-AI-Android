@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-FB-001 (feedback, history, CSV export). English. -->
+<resources>
+    <string name="class_healthy">Healthy leaf</string>
+    <string name="class_blast">Rice blast</string>
+    <string name="class_brown_spot">Brown spot</string>
+    <string name="class_leaf_smut">Leaf smut</string>
+    <string name="class_tungro">Tungro</string>
+    <string name="class_sheath_blight">Sheath blight</string>
+    <string name="class_not_rice">Not a rice leaf</string>
+    <string name="class_unknown">Unknown</string>
+    <string name="tier_high">High confidence</string>
+    <string name="tier_medium">Medium confidence</string>
+    <string name="tier_low">Low confidence</string>
+    <string name="tier_not_rice">Not rice</string>
+
+    <string name="feedback_question">What was it really?</string>
+    <string name="feedback_unsure">I don\'t know</string>
+    <string name="feedback_note_label">Note (optional)</string>
+    <string name="feedback_note_hint">e.g. what you saw in the field</string>
+    <string name="feedback_save">Save feedback</string>
+    <string name="feedback_clear">Remove my feedback</string>
+    <string name="feedback_save_failed">Could not save. Please try again.</string>
+    <string name="feedback_predicted">App said: %1$s</string>
+    <string name="feedback_privacy">Feedback stays on this phone. It is only shared if you export it.</string>
+
+    <string name="history_empty">No scans yet. Your results will appear here.</string>
+    <string name="history_export">Export CSV</string>
+    <string name="history_export_chooser">Share scan history</string>
+    <string name="history_export_failed">Could not create the CSV file.</string>
+    <string name="history_export_empty">Nothing to export yet.</string>
+    <string name="history_badge_feedback">Feedback: %1$s</string>
+    <string name="history_thumbnail_cd">Leaf photo thumbnail</string>
+    <string name="history_detail_title">Scan details</string>
+    <string name="history_detail_date">Date: %1$s</string>
+    <string name="history_detail_result">Result: %1$s</string>
+    <string name="history_detail_probability">Model score: %1$d%%</string>
+    <string name="history_detail_tier">Confidence: %1$s</string>
+    <string name="history_detail_feedback_note">Your note: %1$s</string>
+    <string name="history_report_wrong">Report wrong result</string>
+    <string name="history_delete">Delete this scan</string>
+    <string name="history_delete_confirm">Delete this scan? This cannot be undone.</string>
+    <string name="history_delete_yes">Delete</string>
+    <string name="history_cancel">Cancel</string>
+    <string name="history_not_found">This scan is no longer in history.</string>
+</resources>

@@ -110,6 +110,11 @@ class RoomHistoryRepositoryTest {
         assertEquals("spots were brown", row.feedbackNote)
         assertEquals(9L, row.feedbackTimestampMs)
         assertFalse(r.setFeedback(999L, "x", null, null))
+        // APP-FB-001: feedback reaches the contract record (history list badge, CSV export).
+        val record = r.observeAll().first().single()
+        assertEquals("brown_spot", record.feedbackLabel)
+        assertEquals("spots were brown", record.feedbackNote)
+        assertEquals(9L, record.feedbackTimestampMs)
     }
 
     /** Mirrors the SQL semantics of [ScanRecordDao] (ordering: timestamp desc, id desc). */
