@@ -4,7 +4,7 @@ import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
+import androidx.core.net.toUri
 
 /**
  * Krishi Call Centre (16123) call-to-action. Uses ACTION_DIAL, which only opens the dialer
@@ -21,7 +21,7 @@ object Helpline {
     }
 
     fun dialIntent(number: String = NUMBER): Intent =
-        Intent(Intent.ACTION_DIAL, Uri.parse(telUri(number)))
+        Intent(Intent.ACTION_DIAL, telUri(number).toUri())
 
     /** Opens the dialer; returns false when the device has no dialer (e.g. some tablets). */
     fun dial(context: Context, number: String = NUMBER): Boolean {

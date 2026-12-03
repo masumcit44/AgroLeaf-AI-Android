@@ -2,7 +2,6 @@ package org.agroleaf.app.ui.home
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.net.Uri
 import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
@@ -38,6 +37,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import org.agroleaf.app.R
 import org.agroleaf.app.ui.language.AppLanguage
 import org.agroleaf.app.ui.language.LocalizedContent
@@ -151,7 +151,7 @@ fun HomeScreen(
 
         SafetyLine(onCall = {
             try {
-                context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:16123")))
+                context.startActivity(Intent(Intent.ACTION_DIAL, "tel:16123".toUri()))
             } catch (e: ActivityNotFoundException) {
                 // No dialer (e.g. tablet): the number is still shown on screen.
             }

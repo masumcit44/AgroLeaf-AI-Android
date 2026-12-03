@@ -2,6 +2,7 @@ package org.agroleaf.app.history
 
 import android.content.Context
 import android.graphics.Bitmap
+import androidx.core.graphics.scale
 import java.io.File
 import java.util.UUID
 import kotlin.math.max
@@ -19,7 +20,7 @@ class ThumbnailStore(private val dir: File) {
     fun save(bitmap: Bitmap): String {
         dir.mkdirs()
         val (w, h) = scaledSize(bitmap.width, bitmap.height)
-        val scaled = if (w == bitmap.width && h == bitmap.height) bitmap else Bitmap.createScaledBitmap(bitmap, w, h, true)
+        val scaled = if (w == bitmap.width && h == bitmap.height) bitmap else bitmap.scale(w, h, filter = true)
         val file = File(dir, "${UUID.randomUUID()}.jpg")
         try {
             file.outputStream().use { scaled.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, it) }

@@ -28,15 +28,10 @@
     <string name="lang_bn">বাংলা</string>
     <string name="lang_en">English</string>
     <string name="placeholder_coming">এই স্ক্রিনটি তৈরি হচ্ছে।</string>
-    <string name="title_onboarding">স্বাগতম</string>
-    <string name="title_capture_camera">পাতার ছবি তুলুন</string>
-    <string name="title_capture_gallery">গ্যালারি থেকে নিন</string>
     <string name="title_quality">ছবি যাচাই</string>
     <string name="title_analysing">বিশ্লেষণ চলছে</string>
-    <string name="title_result">ফলাফল</string>
     <string name="title_history">ইতিহাস</string>
     <string name="title_about_model">মডেল সম্পর্কে</string>
-    <string name="title_about">সম্পর্কে</string>
     <string name="title_feedback">মতামত</string>
     <string name="title_settings">সেটিংস</string>
 </resources>

@@ -28,15 +28,10 @@
     <string name="lang_bn">বাংলা</string>
     <string name="lang_en">English</string>
     <string name="placeholder_coming">This screen is under construction.</string>
-    <string name="title_onboarding">Welcome</string>
-    <string name="title_capture_camera">Take leaf photo</string>
-    <string name="title_capture_gallery">Pick from gallery</string>
     <string name="title_quality">Photo check</string>
     <string name="title_analysing">Analysing</string>
-    <string name="title_result">Result</string>
     <string name="title_history">History</string>
     <string name="title_about_model">About the model</string>
-    <string name="title_about">About</string>
     <string name="title_feedback">Feedback</string>
     <string name="title_settings">Settings</string>
 </resources>
