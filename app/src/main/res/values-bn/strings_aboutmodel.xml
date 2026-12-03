@@ -10,8 +10,8 @@
     <string name="aboutmodel_classes_title">এটি কী কী আলাদা করতে পারে</string>
     <string name="aboutmodel_classes_body">ধানপাতার ৬টি অবস্থা, আর ছবিটি আদৌ ধানপাতা কি না তার একটি যাচাই:</string>
     <string name="aboutmodel_tiers_title">আস্থার স্তর কীভাবে কাজ করে</string>
-    <string name="aboutmodel_tier_high">উচ্চ: প্রথম ফলের ওপর অন্তত %1$s আস্থা (সুস্থ পাতার জন্য %2$s)। রোগের নাম দেখানো হয়।</string>
-    <string name="aboutmodel_tier_medium">মাঝারি: প্রথম ফলের ওপর অন্তত %1$s আস্থা। প্রথম দুটি সম্ভাবনা দেখানো হয় এবং আরও একটি ছবি তুলতে বলা হয়।</string>
+    <string name="aboutmodel_tier_high">উচ্চ: প্রথম উত্তরে অন্তত %1$s নিশ্চয়তা (সুস্থ পাতার জন্য %2$s)। রোগের নাম দেখানো হয়।</string>
+    <string name="aboutmodel_tier_medium">মাঝারি: অন্তত %1$s নিশ্চয়তা। প্রথম দুটি উত্তর দেখানো হয় এবং আরেকটি ছবি তুলতে বলা হয়।</string>
     <string name="aboutmodel_tier_low">নিশ্চিত নই: এই সীমার নিচে হলে অ্যাপ আন্দাজ না করে \"আমি নিশ্চিত নই\" বলে।</string>
     <string name="aboutmodel_tier_not_rice">ধান নয়: ছবিটিকে ধানপাতা মনে হয়নি। কোনো রোগের নাম দেখানো হয় না।</string>
     <string name="aboutmodel_tiers_measured">অভ্যন্তরীণ টেস্টে প্রতিটি স্তরের ফল:</string>

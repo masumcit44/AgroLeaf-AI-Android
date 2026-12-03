@@ -21,7 +21,7 @@ from accessibility services. Visible screen titles and section titles are expose
 | Settings | Language selection, clear-history dialog, navigation | Confirmed radio rows and dialog actions meet the 48dp minimum. |
 | Shared states and placeholders | Loading/error/offline headings, recovery actions, text scaling | Added heading semantics to loading, error, and offline titles; recovery actions already meet minimum size. |
 | Theme | Custom text/background pairings | Checked primary (7.95:1), secondary (9.36:1), body (16.20:1), muted (6.07:1), amber (4.51:1), and quality status (4.79:1 / 4.84:1) pairings. All are at least 4.5:1; no theme color changes were needed. |
-| English/Bangla resources | Key parity and empty values | Added the missing base and non-translatable credit keys to Bangla resources, localized the feedback counter, and improved selected farmer-facing Bangla wording. Added a JVM parity/non-empty test. |
+| English/Bangla resources | Key parity and empty values | Localized the feedback counter and improved selected farmer-facing Bangla wording. Added a JVM test: translatable keys identical across values/values-bn, no empty values, and no `translatable="false"` keys copied into values-bn (lint `Untranslatable`). |
 
 `values/strings*.xml` and `values-bn/strings*.xml` are checked as combined resource sets by
 `A11yStringsTest`. User-facing disease and model-card content supplied by the existing localized

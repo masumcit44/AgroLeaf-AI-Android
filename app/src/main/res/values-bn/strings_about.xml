@@ -21,15 +21,6 @@
     <string name="privacy_7">বাংলাদেশ ব্যক্তিগত উপাত্ত সুরক্ষা অধ্যাদেশ ২০২৫: অ্যাপটি কোনো ব্যক্তিগত তথ্য সংগ্রহ, প্রেরণ বা শেয়ার করে না।</string>
 
     <string name="credits_title">কৃতজ্ঞতা</string>
-    <string name="credit_ds_riceleafdiseasebd" translatable="false">RiceLeafDiseaseBD v3 (Mendeley Data, DOI 10.17632/86s4jzj2m4.3) — CC BY 4.0</string>
-    <string name="credit_ds_banglariceleaf" translatable="false">BanglaRiceLeaf (Harvard Dataverse, DOI 10.7910/DVN/XAOBYW) — CC0 1.0</string>
-    <string name="credit_ds_riceleafbd" translatable="false">RiceLeafBD real-field (Mendeley Data, DOI 10.17632/kx9rx8p2mz.1) — CC BY 4.0</string>
-    <string name="credit_ds_bd5" translatable="false">RiceLeafDisease-BD5 v2 (Mendeley Data, DOI 10.17632/sjkptpgv79.2) — CC BY 4.0</string>
-    <string name="credit_ds_plantdoc" translatable="false">PlantDoc (Singh et al., CODS-COMAD 2020) — CC BY 4.0</string>
-    <string name="credit_ds_coco" translatable="false">COCO 2017 (Lin et al., ECCV 2014) — images licensed CC BY 2.0 or with no known copyright restrictions</string>
-    <string name="credit_lib_onnxruntime" translatable="false">ONNX Runtime (Microsoft) — MIT License</string>
-    <string name="credit_lib_androidx" translatable="false">Android Jetpack / AndroidX, Jetpack Compose, CameraX, Room, DataStore (Google) — Apache License 2.0</string>
-    <string name="credit_lib_kotlin" translatable="false">Kotlin, kotlinx.coroutines, kotlinx.serialization (JetBrains) — Apache License 2.0</string>
     <string name="credit_voice">বাংলা ভয়েস ক্লিপ: Microsoft Edge নিউরাল টেক্সট-টু-স্পিচ (bn-BD-NabanitaNeural) দিয়ে আগেই তৈরি।</string>
     <string name="credit_content">রোগ বিষয়ক নির্দেশনা BRRI, DAE ও IRRI-এর প্রকাশনা অনুসরণে।</string>
 </resources>
