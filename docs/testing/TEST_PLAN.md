@@ -145,8 +145,8 @@ Test coordinator: **Jahid Hasan** (`jahid-agent`)
 #### APP-TEST-002 end-to-end verification
 
 - JVM flow: `.\gradlew.bat testDebugUnitTest --tests org.agroleaf.app.e2e.ScanFlowE2eTest`
-- Compose/device flow (uses the bundled real model and Room history): `./gradlew connectedDebugAndroidTest`
-- The instrumented flow covers consent, sample selection, quality/analysis/result, the 16123 action, report-wrong feedback, and clearing history in Settings. It requires a connected Android device or emulator.
+- Compose/device flow (uses the bundled real model and Room history): `.\gradlew.bat connectedDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=org.agroleaf.app.e2e.ScanFlowE2eTest"` (drop the `-P...` argument to run every instrumented test).
+- The instrumented flow covers consent (reopened from Settings when already given), clearing history in Settings, sample selection, quality/analysis/result (any tier tag + 16123 button), report-wrong feedback, exactly one history row with the feedback shown in its detail, and clearing history again (History empty). It uses test tags only, so it runs in English or Bangla. It requires a connected Android device or emulator (API 24+) and clears the app's scan history on that device.
 - Compile instrumented tests without a device using `.\gradlew.bat assembleDebugAndroidTest`.
 
 ### 22. `APP-PERF-001` — Device, memory, size, speed test (Day 8–Day 9)

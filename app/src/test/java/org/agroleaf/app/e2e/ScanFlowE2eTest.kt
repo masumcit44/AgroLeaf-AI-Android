@@ -30,6 +30,8 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import java.io.File
+import javax.imageio.ImageIO
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ScanFlowE2eTest {
@@ -54,8 +56,16 @@ class ScanFlowE2eTest {
         assertEquals(path, source.loadedSample)
         assertNotNull(photo)
 
-        val quality = ImageQuality.assess(IntArray(9) { 0xFF202020.toInt() }, 3, 3)
-        assertTrue("sample quality check reports a dark synthetic test image", quality.tooDark)
+        // Quality gate on the real bundled sample pixels (what the Quality screen shows before analysis).
+        val sampleFile = File("src/main/assets/$path")
+        assertTrue("bundled sample missing: ${sampleFile.absolutePath}", sampleFile.isFile)
+        val image = ImageIO.read(sampleFile)
+        assertNotNull("cannot decode ${sample.file}", image)
+        val pixels = image.getRGB(0, 0, image.width, image.height, null, 0, image.width)
+        val quality = ImageQuality.assess(pixels, image.width, image.height)
+        assertTrue("bundled sample must pass the quality gate: $quality", quality.isGood)
+        val dark = ImageQuality.assess(IntArray(9) { 0xFF202020.toInt() }, 3, 3)
+        assertTrue("a dark photo is flagged before analysis", dark.tooDark)
 
         val expectedKinds = mapOf(
             Tier.HIGH to ResultKind.DISEASE,
