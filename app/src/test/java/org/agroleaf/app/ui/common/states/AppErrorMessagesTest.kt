@@ -105,6 +105,11 @@ class AppErrorMessagesTest {
             add("states_error_banner_offline_hint")
             add("states_action_retry")
             add("states_action_choose_another_photo")
+            add("states_action_continue")
+            add("states_loading_progress_cd")
+            add("states_offline_title")
+            add("states_offline_message")
+            add("states_help_hint")
             for (error in AppError.entries) {
                 val keys = expectedErrorKeys.getValue(error)
                 add(keys.titleKey)
@@ -124,6 +129,17 @@ class AppErrorMessagesTest {
                 bnVal!!.any { it in '\u0980'..'\u09FF' },
             )
         }
+    }
+
+    @Test
+    fun helpHintNamesKrishiCallCenterInBothLanguages() {
+        assertTrue(parseStrings(enStringsFile).getValue("states_help_hint").contains("16123"))
+        assertTrue(parseStrings(bnStringsFile).getValue("states_help_hint").contains("১৬১২৩"))
+    }
+
+    @Test
+    fun englishAndBanglaFilesDefineTheSameKeys() {
+        assertEquals(parseStrings(enStringsFile).keys, parseStrings(bnStringsFile).keys)
     }
 
     private fun rStringId(key: String): Int = R.string::class.java.getField(key).getInt(null)

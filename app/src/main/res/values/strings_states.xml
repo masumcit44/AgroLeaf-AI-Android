@@ -28,4 +28,9 @@
     <string name="states_error_storage_full_title">Phone storage is full</string>
     <string name="states_error_storage_full_message">Not enough storage space is available on your phone. Free up a little space and try again.</string>
     <string name="states_error_storage_full_action">Free some phone storage and tap Try again.</string>
+    <string name="states_loading_progress_cd">Loading</string>
+    <string name="states_offline_title">No internet connection</string>
+    <string name="states_offline_message">You can still scan leaves: diagnosis runs on your phone without internet.</string>
+    <string name="states_action_continue">Continue</string>
+    <string name="states_help_hint">If the problem continues, contact your local agriculture officer or call Krishi Call Center 16123.</string>
 </resources>

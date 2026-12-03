@@ -55,6 +55,17 @@ class StateViewsTest {
     }
 
     @Test
+    fun offlineViewShowsMessageHelpHintAndContinues() {
+        var continued = 0
+        compose.setContent { OfflineView(onContinue = { continued++ }) }
+        compose.onNodeWithTag("states_offline_title").assertIsDisplayed()
+        compose.onNodeWithTag("states_offline_message").assertIsDisplayed()
+        compose.onNodeWithTag("states_help_hint").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("states_offline_continue").performScrollTo().performClick()
+        assertEquals(1, continued)
+    }
+
+    @Test
     fun errorView_modelLoadFailed_rendersAndInvokesCallbacks() =
         assertErrorViewRendersAndInvokesActions(AppError.MODEL_LOAD_FAILED)
 

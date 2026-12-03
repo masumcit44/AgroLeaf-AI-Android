@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import org.agroleaf.app.R
 
@@ -96,6 +97,12 @@ fun ErrorView(
             )
         }
 
+        Text(
+            text = stringResource(R.string.states_help_hint),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.testTag("states_help_hint"),
+        )
+
         if (error.primaryAction == ErrorRecoveryAction.CHOOSE_ANOTHER_PHOTO) {
             StateActionButton(
                 textRes = R.string.states_action_choose_another_photo,
@@ -146,4 +153,16 @@ private fun StateActionButton(
             Text(stringResource(textRes))
         }
     }
+}
+
+@Preview(showBackground = true, name = "Error - model load")
+@Composable
+private fun ErrorViewModelLoadPreview() {
+    MaterialTheme { ErrorView(AppError.MODEL_LOAD_FAILED, onRetry = {}, onChooseAnotherPhoto = {}) }
+}
+
+@Preview(showBackground = true, name = "Error - image unreadable (bn)", locale = "bn", widthDp = 320)
+@Composable
+private fun ErrorViewImageUnreadableBnPreview() {
+    MaterialTheme { ErrorView(AppError.IMAGE_UNREADABLE, onRetry = {}, onChooseAnotherPhoto = {}) }
 }
