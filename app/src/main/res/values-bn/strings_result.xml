@@ -28,7 +28,7 @@
     <string name="result_low_not_rice_hint">ছবিতে ধানপাতা স্পষ্ট নাও হতে পারে। ক্যামেরাটি কাছাকাছি ধরুন এবং শুধু ধানপাতার ছবি তুলুন।</string>
 
     <string name="result_not_rice_title">এটি ধানপাতা মনে হচ্ছে না</string>
-    <string name="result_not_rice_body">আপলোডকৃত ছবিটি ধানগাছের পাতা হিসেবে শনাক্ত করা যায়নি। অনুগ্রহ করে শুধু ধানক্ষেতের আক্রান্ত পাতার স্পষ্ট ছবি দিন।</string>
+    <string name="result_not_rice_body">ছবিটিকে ধানপাতা হিসেবে চেনা যায়নি। শুধু ধানপাতার আক্রান্ত অংশের স্পষ্ট ছবি তুলুন।</string>
     <string name="result_dead_leaf_title">পাতাটি শুকনো বা মৃত মনে হচ্ছে</string>
     <string name="result_dead_leaf_body">শুকনো পাতায় রোগ নির্ণয় নির্ভরযোগ্য নয়। সবুজ, জীবিত পাতার ছবি দিন।</string>
     <string name="result_unrelated_title">এটি অন্য ফসল মনে হচ্ছে</string>

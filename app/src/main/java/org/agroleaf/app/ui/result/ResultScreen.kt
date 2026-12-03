@@ -43,6 +43,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -222,7 +223,12 @@ private fun DiseaseHeader(state: ResultUiState, cards: Map<String, DiseaseCard>,
 private fun HealthyHeader(state: ResultUiState, language: String) {
     val primary = state.primary ?: return
     TierCard(MaterialTheme.colorScheme.primaryContainer, TAG_KIND_PREFIX + "healthy", centered = true) {
-        Text("✓", style = MaterialTheme.typography.displaySmall, color = MaterialTheme.colorScheme.primary)
+        Text(
+            "✓",
+            style = MaterialTheme.typography.displaySmall,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.semantics { hideFromAccessibility() },
+        )
         Title(stringResource(R.string.result_healthy_title), centered = true)
         Text(
             stringResource(R.string.result_healthy_body),
@@ -278,7 +284,12 @@ private fun PossibleHeader(
 @Composable
 private fun NotSureHeader(state: ResultUiState, onCallHelpline: () -> Boolean) {
     TierCard(MaterialTheme.colorScheme.surfaceVariant, TAG_KIND_PREFIX + "not_sure", centered = true) {
-        Text("?", style = MaterialTheme.typography.displaySmall, color = MaterialTheme.colorScheme.primary)
+        Text(
+            "?",
+            style = MaterialTheme.typography.displaySmall,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.semantics { hideFromAccessibility() },
+        )
         Title(stringResource(R.string.result_low_title), centered = true)
         Text(stringResource(R.string.result_low_body), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
         if (state.abstainReason == AbstainReason.NOT_RICE) {
@@ -524,11 +535,16 @@ fun NoResultView(onRetake: () -> Unit, onHome: () -> Unit, modifier: Modifier = 
     Column(
         modifier = modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(16.dp)
             .testTag(TAG_NO_RESULT),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(stringResource(R.string.result_no_result), style = MaterialTheme.typography.titleMedium)
+        Text(
+            stringResource(R.string.result_no_result),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.semantics { heading() },
+        )
         ResultActions(onRetake = onRetake, onHome = onHome, onReportWrong = null)
     }
 }
