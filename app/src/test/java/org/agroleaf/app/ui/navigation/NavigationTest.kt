@@ -12,7 +12,7 @@ class NavigationTest {
         assertEquals(Routes.ALL.size, Routes.ALL.toSet().size)
         listOf(
             "onboarding", "home", "capture/{source}", "quality", "analysing", "result",
-            "history", "aboutmodel", "about", "feedback", "settings",
+            "history", "aboutmodel", "about", "feedback/{scanId}", "settings",
         ).forEach { assertTrue("missing $it", it in Routes.ALL) }
         assertTrue(Routes.START in Routes.ALL)
     }
@@ -22,6 +22,12 @@ class NavigationTest {
         assertEquals("capture/camera", Routes.capture(CaptureSource.CAMERA))
         assertEquals("capture/gallery", Routes.capture(CaptureSource.GALLERY))
         assertEquals(Routes.CAPTURE.replace("{${Routes.ARG_SOURCE}}", "camera"), Routes.capture(CaptureSource.CAMERA))
+    }
+
+    @Test
+    fun feedbackRouteBuilderFillsTheScanId() {
+        assertEquals("feedback/42", Routes.feedback(42L))
+        assertEquals(Routes.FEEDBACK.replace("{${Routes.ARG_SCAN_ID}}", "7"), Routes.feedback(7L))
     }
 
     @Test

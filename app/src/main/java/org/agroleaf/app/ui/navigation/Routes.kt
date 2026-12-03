@@ -20,9 +20,12 @@ object Routes {
     const val ANALYSING = "analysing"
     const val RESULT = "result"
     const val HISTORY = "history"
+
+    /** History detail and feedback take a scan id (history record id). Use [historyDetail] / [feedback]. */
+    const val ARG_SCAN_ID = "scanId"
     const val ABOUT_MODEL = "aboutmodel"
     const val ABOUT = "about"
-    const val FEEDBACK = "feedback"
+    const val FEEDBACK = "feedback/{$ARG_SCAN_ID}"
     const val SETTINGS = "settings"
 
     /** Start destination of the NavHost. */
@@ -36,6 +39,9 @@ object Routes {
 
     /** Concrete route for the capture screen, e.g. `capture/camera`. */
     fun capture(source: CaptureSource): String = "capture/${source.routeValue}"
+
+    /** Concrete route for "report wrong result" on one saved scan, e.g. `feedback/42`. */
+    fun feedback(scanId: Long): String = "feedback/$scanId"
 }
 
 /** Where the capture screen gets its photo from. */

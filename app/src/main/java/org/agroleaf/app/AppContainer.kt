@@ -21,7 +21,9 @@ class AppContainer(
     appContext: Context? = null,
     val classifier: Classifier = appContext?.let { AgroLeafClassifier(it) } ?: FakeClassifier(),
     val imageSource: ImageSource = appContext?.let { AndroidImageSource(it) } ?: FakeImageSource(),
-    val contentRepository: ContentRepository = FakeContentRepository(),
+    // APP-UI-002: the bundled bn/en disease cards with an app context, the fake otherwise.
+    val contentRepository: ContentRepository =
+        appContext?.let { org.agroleaf.app.content.AssetContentRepository(it) } ?: FakeContentRepository(),
     // APP-DATA-003: Room history with an app context, in-memory fake otherwise.
     val historyRepository: HistoryRepository =
         appContext?.let { org.agroleaf.app.history.RoomHistoryRepository.create(it) } ?: FakeHistoryRepository(),
