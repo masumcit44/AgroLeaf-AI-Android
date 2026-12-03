@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-UI-002 analysing + confidence-aware result screen (বাংলা). Copy follows web ResultView.tsx. No chemicals or doses. -->
+<resources>
+    <string name="result_analysing_message">পাতাটি পরীক্ষা করা হচ্ছে…</string>
+    <string name="result_photo_cd">পরীক্ষিত পাতার ছবি</string>
+    <string name="result_confidence_label">শনাক্তকরণের নিশ্চয়তা</string>
+    <string name="result_confidence_cd">শনাক্তকরণের নিশ্চয়তা %1$s</string>
+
+    <string name="result_badge_high">নিশ্চিত ফলাফল</string>
+    <string name="result_healthy_title">সুস্থ ধানগাছ! কোনো রোগের লক্ষণ নেই</string>
+    <string name="result_healthy_body">আপনার ধানের পাতা সম্পূর্ণ সুস্থ দেখা যাচ্ছে। নিয়মিত ক্ষেত পর্যবেক্ষণ ও সুষম সার প্রয়োগ অব্যাহত রাখুন।</string>
+    <string name="result_weather_title">আবহাওয়া ভিত্তিক সতর্কতা:</string>
+    <string name="result_weather_body">আর্দ্র বা কুয়াশাচ্ছন্ন আবহাওয়ায় এই রোগটি পাশের ধানগাছে দ্রুত ছড়াতে পারে। ক্ষেতের পানি ও আগাছা ব্যবস্থাপনা নিশ্চিত করুন।</string>
+
+    <string name="result_medium_badge_two">দুটো সম্ভাবনা (মাঝারি নিশ্চয়তা)</string>
+    <string name="result_medium_badge_one">মাঝারি নিশ্চয়তা</string>
+    <string name="result_medium_title">সম্ভাব্য রোগের লক্ষণ</string>
+    <string name="result_clearer_title">পরিষ্কার ছবির অনুরোধ:</string>
+    <string name="result_clearer_body">মডেল পুরোপুরি নিশ্চিত হতে পারছে না। সঠিক ফল নিশ্চিত করতে ভালো আলোতে আরও স্পষ্ট ছবি তুলুন।</string>
+    <string name="result_option_1">সম্ভাবনা ১</string>
+    <string name="result_option_2">সম্ভাবনা ২</string>
+    <string name="result_option_single">সম্ভাব্য রোগ</string>
+    <string name="result_take_clearer">আরও স্পষ্ট ছবি তুলুন</string>
+
+    <string name="result_low_title">আমি নিশ্চিত নই</string>
+    <string name="result_low_body">ছবিটি দেখে মডেল নির্দিষ্ট কোনো রোগ নিশ্চিত করতে পারেনি। মাঠপর্যায়ে কোনো ঝুঁকি না নিয়ে কৃষি কর্মকর্তার পরামর্শ নিন।</string>
+    <string name="result_low_officer">নিকটস্থ কৃষি কর্মকর্তাকে পাতাটি দেখান, অথবা কৃষি কল সেন্টার ১৬১২৩ নম্বরে কল করুন।</string>
+    <string name="result_low_not_rice_hint">ছবিতে ধানপাতা স্পষ্ট নাও হতে পারে। ক্যামেরাটি কাছাকাছি ধরুন এবং শুধু ধানপাতার ছবি তুলুন।</string>
+
+    <string name="result_not_rice_title">এটি ধানপাতা মনে হচ্ছে না</string>
+    <string name="result_not_rice_body">আপলোডকৃত ছবিটি ধানগাছের পাতা হিসেবে শনাক্ত করা যায়নি। অনুগ্রহ করে শুধু ধানক্ষেতের আক্রান্ত পাতার স্পষ্ট ছবি দিন।</string>
+    <string name="result_dead_leaf_title">পাতাটি শুকনো বা মৃত মনে হচ্ছে</string>
+    <string name="result_dead_leaf_body">শুকনো পাতায় রোগ নির্ণয় নির্ভরযোগ্য নয়। সবুজ, জীবিত পাতার ছবি দিন।</string>
+    <string name="result_unrelated_title">এটি অন্য ফসল মনে হচ্ছে</string>
+    <string name="result_unrelated_body">AgroLeaf AI এখন শুধু ধানপাতা পরীক্ষা করে। ধানপাতার ছবি দিন।</string>
+
+    <string name="result_heatmap_show">মডেল কোথায় দেখেছে দেখান</string>
+    <string name="result_heatmap_hide">হিটম্যাপ লুকান</string>
+    <string name="result_heatmap_legend">লাল = যেখানে মডেল বেশি গুরুত্ব দিয়েছে (আনুমানিক)</string>
+    <string name="result_heatmap_cd">পাতার ছবির ওপর হিটম্যাপ, মডেল কোথায় বেশি গুরুত্ব দিয়েছে তা দেখায়</string>
+
+    <string name="result_disclaimer_label">প্রাথমিক স্ক্রিনিং:</string>
+    <string name="result_disclaimer_body">এটি প্রাথমিক স্ক্রিনিং, চূড়ান্ত রোগ নির্ণয় নয়। মাঠপর্যায়ে নিশ্চিত হতে নিকটস্থ কৃষি কর্মকর্তার পরামর্শ নিন অথবা কৃষি কল সেন্টার ১৬১২৩ নম্বরে যোগাযোগ করুন।</string>
+
+    <string name="result_retake">আবার ছবি তুলুন</string>
+    <string name="result_report_wrong">ভুল ফলাফল জানান</string>
+    <string name="result_report_wrong_cd">এই ফলাফলটি ভুল বলে জানান</string>
+    <string name="result_no_result">দেখানোর মতো কোনো ফলাফল নেই। নতুন ছবি তুলুন।</string>
+</resources>

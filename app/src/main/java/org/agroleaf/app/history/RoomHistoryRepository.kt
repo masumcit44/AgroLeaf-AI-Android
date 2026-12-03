@@ -44,7 +44,7 @@ class RoomHistoryRepository(
     fun observeById(id: Long): Flow<ScanRecordEntity?> = dao.observeById(id)
 
     /** Deletes one record and its thumbnail. Returns false if no such record. */
-    suspend fun delete(id: Long): Boolean = writeLock.withLock {
+    override suspend fun delete(id: Long): Boolean = writeLock.withLock {
         val row = dao.deleteAndGet(id) ?: return@withLock false
         row.thumbnailPath?.let(deleteThumbnail)
         true
@@ -55,7 +55,7 @@ class RoomHistoryRepository(
     }
 
     /** APP-FB-001 hook: null label/note clears the feedback. */
-    suspend fun setFeedback(id: Long, label: String?, note: String?, timestampMs: Long?): Boolean =
+    override suspend fun setFeedback(id: Long, label: String?, note: String?, timestampMs: Long?): Boolean =
         dao.setFeedback(id, label, note, timestampMs) > 0
 
     private suspend fun insertAndPrune(entity: ScanRecordEntity): Long = writeLock.withLock {

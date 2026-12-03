@@ -77,6 +77,22 @@ class ScanRecordDaoTest {
     }
 
     @Test
+    fun setFeedback_bangla_clear_andMissingRow_onRealDb() = runBlocking {
+        val id = dao.insert(row(1L))
+        assertEquals(1, dao.setFeedback(id, "unsure", "পাতায় \"দাগ\", হলুদ", 7L))
+        assertEquals("পাতায় \"দাগ\", হলুদ", dao.getById(id)!!.feedbackNote)
+        // Repository path (APP-FB-001): mapped into the contract record, then cleared.
+        val repo = RoomHistoryRepository(dao)
+        assertEquals("unsure", repo.observeAll().first().single().feedbackLabel)
+        assertTrue(repo.setFeedback(id, null, null, null))
+        val cleared = dao.getById(id)!!
+        assertNull(cleared.feedbackLabel)
+        assertNull(cleared.feedbackNote)
+        assertNull(cleared.feedbackTimestampMs)
+        assertEquals(0, dao.setFeedback(id + 100, "blast", null, 1L))
+    }
+
+    @Test
     fun repository_prunesToKeep_onRealDb() = runBlocking {
         val deleted = mutableListOf<String>()
         val repo = RoomHistoryRepository(dao, deleteThumbnail = { deleted += it }, keep = 3)

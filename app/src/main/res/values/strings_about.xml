@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-UI-004 About, Disclaimer, Privacy, Credits. English. -->
+<resources>
+    <string name="about_tagline">Rice leaf disease screening on your phone, without internet.</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_team">Made by the AgroLeaf AI team.</string>
+
+    <string name="disclaimer_title">Disclaimer</string>
+    <string name="disclaimer_1">This is a preliminary screening, not a definitive diagnosis.</string>
+    <string name="disclaimer_2">The AI can be wrong, especially with unclear photos or diseases it was not trained on.</string>
+    <string name="disclaimer_3">Consult your local agriculture officer or call Krishi Call Center 16123 to verify.</string>
+    <string name="disclaimer_4">The app never recommends a chemical product or an amount to apply.</string>
+
+    <string name="privacy_title">Privacy</string>
+    <string name="privacy_1">Works fully offline. The app has no internet permission and sends nothing anywhere.</string>
+    <string name="privacy_2">Your leaf photo is checked on this phone and never leaves it.</string>
+    <string name="privacy_3">No account, no sign-in, no ads and no tracking.</string>
+    <string name="privacy_4">The app does not use your location. The camera is used only to take the leaf photo.</string>
+    <string name="privacy_5">Scan history (a small thumbnail, the result and the time) is stored only on this phone and is not included in phone backups.</string>
+    <string name="privacy_6">You can delete all history at any time in Settings.</string>
+    <string name="privacy_7">Bangladesh Personal Data Protection Ordinance 2025: the app does not collect, send or share personal data.</string>
+
+    <string name="credits_title">Credits</string>
+    <string name="credit_ds_riceleafdiseasebd" translatable="false">RiceLeafDiseaseBD v3 (Mendeley Data, DOI 10.17632/86s4jzj2m4.3) — CC BY 4.0</string>
+    <string name="credit_ds_banglariceleaf" translatable="false">BanglaRiceLeaf (Harvard Dataverse, DOI 10.7910/DVN/XAOBYW) — CC0 1.0</string>
+    <string name="credit_ds_riceleafbd" translatable="false">RiceLeafBD real-field (Mendeley Data, DOI 10.17632/kx9rx8p2mz.1) — CC BY 4.0</string>
+    <string name="credit_ds_bd5" translatable="false">RiceLeafDisease-BD5 v2 (Mendeley Data, DOI 10.17632/sjkptpgv79.2) — CC BY 4.0</string>
+    <string name="credit_ds_plantdoc" translatable="false">PlantDoc (Singh et al., CODS-COMAD 2020) — CC BY 4.0</string>
+    <string name="credit_ds_coco" translatable="false">COCO 2017 (Lin et al., ECCV 2014) — images licensed CC BY 2.0 or with no known copyright restrictions</string>
+    <string name="credit_lib_onnxruntime" translatable="false">ONNX Runtime (Microsoft) — MIT License</string>
+    <string name="credit_lib_androidx" translatable="false">Android Jetpack / AndroidX, Jetpack Compose, CameraX, Room, DataStore (Google) — Apache License 2.0</string>
+    <string name="credit_lib_kotlin" translatable="false">Kotlin, kotlinx.coroutines, kotlinx.serialization (JetBrains) — Apache License 2.0</string>
+    <string name="credit_voice">Bangla voice clips: pre-generated with Microsoft Edge neural text-to-speech (bn-BD-NabanitaNeural).</string>
+    <string name="credit_content">Disease guidance follows BRRI, DAE and IRRI publications.</string>
+</resources>

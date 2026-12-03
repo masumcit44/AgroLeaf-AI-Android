@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-FB-001 (মতামত, ইতিহাস, CSV রপ্তানি). বাংলা। রোগের নাম content/diseases.json অনুযায়ী। -->
+<resources>
+    <string name="class_healthy">সুস্থ পাতা</string>
+    <string name="class_blast">ব্লাস্ট রোগ</string>
+    <string name="class_brown_spot">বাদামি দাগ রোগ</string>
+    <string name="class_leaf_smut">পাতার স্মাট</string>
+    <string name="class_tungro">টুংরো রোগ</string>
+    <string name="class_sheath_blight">খোলপোড়া রোগ</string>
+    <string name="class_not_rice">ধানপাতা নয়</string>
+    <string name="class_unknown">অজানা</string>
+    <string name="tier_high">উচ্চ নিশ্চয়তা</string>
+    <string name="tier_medium">মাঝারি নিশ্চয়তা</string>
+    <string name="tier_low">কম নিশ্চয়তা</string>
+    <string name="tier_not_rice">ধান নয়</string>
+
+    <string name="feedback_question">আসলে কী ছিল?</string>
+    <string name="feedback_unsure">জানি না</string>
+    <string name="feedback_note_label">মন্তব্য (ঐচ্ছিক)</string>
+    <string name="feedback_note_hint">যেমন: মাঠে আপনি কী দেখেছেন</string>
+    <string name="feedback_save">মতামত সংরক্ষণ করুন</string>
+    <string name="feedback_clear">আমার মতামত মুছুন</string>
+    <string name="feedback_save_failed">সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="feedback_predicted">অ্যাপ বলেছিল: %1$s</string>
+    <string name="feedback_privacy">মতামত এই ফোনেই থাকে। আপনি রপ্তানি করলেই কেবল শেয়ার হয়।</string>
+
+    <string name="history_empty">এখনো কোনো স্ক্যান নেই। আপনার ফলাফল এখানে দেখা যাবে।</string>
+    <string name="history_export">CSV রপ্তানি</string>
+    <string name="history_export_chooser">স্ক্যান ইতিহাস শেয়ার করুন</string>
+    <string name="history_export_failed">CSV ফাইল তৈরি করা যায়নি।</string>
+    <string name="history_export_empty">রপ্তানির মতো কিছু নেই।</string>
+    <string name="history_badge_feedback">মতামত: %1$s</string>
+    <string name="history_thumbnail_cd">পাতার ছবির ছোট সংস্করণ</string>
+    <string name="history_detail_title">স্ক্যানের বিস্তারিত</string>
+    <string name="history_detail_date">তারিখ: %1$s</string>
+    <string name="history_detail_result">ফলাফল: %1$s</string>
+    <string name="history_detail_probability">মডেলের স্কোর: %1$d%%</string>
+    <string name="history_detail_tier">নিশ্চয়তা: %1$s</string>
+    <string name="history_detail_feedback_note">আপনার মন্তব্য: %1$s</string>
+    <string name="history_report_wrong">ভুল ফলাফল জানান</string>
+    <string name="history_delete">এই স্ক্যান মুছুন</string>
+    <string name="history_delete_confirm">এই স্ক্যান মুছবেন? এটি আর ফেরানো যাবে না।</string>
+    <string name="history_delete_yes">মুছুন</string>
+    <string name="history_cancel">বাতিল</string>
+    <string name="history_not_found">এই স্ক্যানটি আর ইতিহাসে নেই।</string>
+</resources>

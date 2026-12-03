@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- APP-UI-002 analysing + confidence-aware result screen (English). Copy follows web ResultView.tsx. No chemicals or doses. -->
+<resources>
+    <string name="result_analysing_message">Checking the leaf…</string>
+    <string name="result_photo_cd">Scanned leaf photo</string>
+    <string name="result_confidence_label">Model confidence</string>
+    <string name="result_confidence_cd">Model confidence %1$s</string>
+
+    <string name="result_badge_high">High confidence</string>
+    <string name="result_healthy_title">Healthy Leaf! No Disease Detected</string>
+    <string name="result_healthy_body">Your rice leaf appears completely healthy. Maintain regular field inspection and balanced nutrition.</string>
+    <string name="result_weather_title">Weather Advisory:</string>
+    <string name="result_weather_body">Humid or misty conditions can accelerate the spread of this condition to adjacent plants. Ensure proper water and weed management.</string>
+
+    <string name="result_medium_badge_two">Moderate Confidence (Two Possibilities)</string>
+    <string name="result_medium_badge_one">Moderate Confidence</string>
+    <string name="result_medium_title">Possible Conditions</string>
+    <string name="result_clearer_title">Clearer Photo Requested:</string>
+    <string name="result_clearer_body">Please retake a clearer photo in good lighting to get a conclusive result.</string>
+    <string name="result_option_1">Option 1</string>
+    <string name="result_option_2">Option 2</string>
+    <string name="result_option_single">Possible Condition</string>
+    <string name="result_take_clearer">Take a clearer photo</string>
+
+    <string name="result_low_title">I am not sure</string>
+    <string name="result_low_body">The model could not identify any disease with certainty. Please seek human expert advice.</string>
+    <string name="result_low_officer">Show the leaf to your local agriculture officer, or call Krishi Call Centre 16123.</string>
+    <string name="result_low_not_rice_hint">The photo may not show a rice leaf clearly. Hold the camera closer and frame only rice leaves.</string>
+
+    <string name="result_not_rice_title">Not Rice Leaf</string>
+    <string name="result_not_rice_body">The uploaded image does not appear to be a rice leaf. Please upload a clear photo of a rice leaf.</string>
+    <string name="result_dead_leaf_title">This leaf looks dry or dead</string>
+    <string name="result_dead_leaf_body">Screening a dry leaf is not reliable. Please photograph a green, living leaf.</string>
+    <string name="result_unrelated_title">This looks like a different crop</string>
+    <string name="result_unrelated_body">AgroLeaf AI currently screens rice leaves only.</string>
+
+    <string name="result_heatmap_show">Show where the model looked</string>
+    <string name="result_heatmap_hide">Hide heat-map</string>
+    <string name="result_heatmap_legend">Red = where the model paid most attention (approximate)</string>
+    <string name="result_heatmap_cd">Heat-map over the leaf photo showing where the model paid most attention</string>
+
+    <string name="result_disclaimer_label">Preliminary screening:</string>
+    <string name="result_disclaimer_body">This is a screening aid, not a diagnosis. Consult your local agriculture officer or call Krishi Call Center 16123 to verify.</string>
+
+    <string name="result_retake">Retake photo</string>
+    <string name="result_report_wrong">Report wrong result</string>
+    <string name="result_report_wrong_cd">Report that this result is wrong</string>
+    <string name="result_no_result">No result to show. Please take a new photo.</string>
+</resources>
